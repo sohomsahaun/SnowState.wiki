@@ -59,7 +59,7 @@ state = new StateMachine("closed",
 );
 ```
 This creates a new state machine for the calling instance with the default state being "closed", and defines the states "closed", "opened" and "empty".
-Creating state machines like this is the **better practice**.
+Creating states like this is the **better practice** for SnowState.
 
 &nbsp;
 
