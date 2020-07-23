@@ -69,12 +69,12 @@ Creating states like this is the **better practice** for SnowState.
 
 Adds a new state to the state machine.
 
+**Returns:** N/A
+
 | Argument | Type | Description |
 | --- | --- | --- |
 | state | String | Name for the state |
 | state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
-
-Returns: N/A
 
 Example:
 ```gml
