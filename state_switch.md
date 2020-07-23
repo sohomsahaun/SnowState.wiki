@@ -12,6 +12,8 @@ Switches the state, performing the leave event for the current state and enter e
 | [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to -1 <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 | [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to -1 <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 
+&nbsp;
+
 **Examples:**
 
 ```gml
