@@ -3,7 +3,9 @@ _Type : Struct_
 
 Contains the events for states.
 
-You do not need to define all the events when passing a state struct into `StateMachine` or `state.add()`.
+**Note:** You do not need to define all the events when passing a state struct into `StateMachine` or `state.add()`.
+
+&nbsp;
 
 | Event | Description |
 | --- |  --- |
@@ -11,6 +13,8 @@ You do not need to define all the events when passing a state struct into `State
 | step | Executes every step of the state, should be used as the Step event |
 | draw | Executes every step of the state, should be used as the Draw event |
 | leave| Executes on leaving the state |
+
+&nbsp;
 
 Example:
 ```gml
@@ -37,4 +41,3 @@ state.add("hit", {
 });
 ```
 This adds a "hit" state to a `state`, an instance of StateMachine created previously.
-
