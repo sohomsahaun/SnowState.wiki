@@ -16,7 +16,7 @@ Contains the events for states.
 
 &nbsp;
 
-Example:
+**Example:**
 ```gml
 // This is the "hit" state for oSnake in the demo
 
