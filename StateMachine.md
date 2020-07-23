@@ -105,7 +105,7 @@ state.enter();
 
 ### step()
 
-Executes the function defined for the `step` event of the state.
+Executes the function defined for the `step` event of the state. This should be called in the Step event of an instance to execute the step event of the states.
 
 Returns: N/A
 
@@ -119,7 +119,7 @@ state.step();
 
 ### draw()
 
-Executes the function defined for the `draw` event of the state.
+Executes the function defined for the `draw` event of the state. This should be called in the Draw event of an instance to execute the draw event of the states.
 
 Returns: N/A
 
