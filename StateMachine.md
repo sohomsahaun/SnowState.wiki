@@ -9,14 +9,15 @@ Handles the state machine for each instance.
 | state_name | String | Name for the state |
 | state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
 
-Example:
+**Example:**
 ```gml
 state = new StateMachine("idle");
 ```
 This creates a new state machine for the calling instance with the default state being "idle".
 
 You can define the states when creating the `StateMachine` as well.
-Example:
+
+**Example:**
 ```gml
 // This is the state machine for oTreasure in the demo
 
@@ -76,7 +77,7 @@ Adds a new state to the state machine.
 | state | String | Name for the state |
 | state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
 
-Example:
+**Example:**
 ```gml
 state.add("idle", {
   enter: function() {
@@ -94,7 +95,7 @@ Executes the function defined for the `enter` event of the state.
 
 **Returns:** N/A
 
-Example:
+**Example:**
 
 ```gml
 state.enter();
@@ -109,7 +110,7 @@ Executes the function defined for the `step` event of the state. This should be 
 
 **Returns:** N/A
 
-Example:
+**Example:**
 
 ```gml
 state.step();
@@ -123,7 +124,7 @@ Executes the function defined for the `draw` event of the state. This should be 
 
 **Returns:** N/A
 
-Example:
+**Example:**
 
 ```gml
 state.draw();
@@ -138,7 +139,7 @@ Executes the function defined for the `leave` event of the state.
 
 **Returns:** N/A
 
-Example:
+**Example:**
 
 ```gml
 state.leave();
@@ -153,7 +154,7 @@ Returns the number of steps the current state has been running for
 
 **Returns:** Real
 
-Example:
+**Example:**
 ```gml
 time = state.get_time();
 ```
@@ -167,7 +168,7 @@ Returns the current state the system is in
 
 **Returns:** String
 
-Example:
+**Example:**
 ```gml
 if (state.get_current() == "opened") {
   state_switch("closed");
@@ -183,7 +184,7 @@ Returns the previous state the system was in
 
 **Returns:** String
 
-Example:
+**Example:**
 ```gml
 if (state.get_previous() == "idle") {
   state_switch("idle");
