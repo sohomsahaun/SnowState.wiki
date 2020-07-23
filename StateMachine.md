@@ -3,7 +3,7 @@ _Type : Constructor_
 
 Handles the state machine for each instance.
 
-| Arguments | Type | Description |
+| Argument | Type | Description |
 | --- | --- | --- |
 | initial_state | String | Initial state for the state machine |
 | state_name | String | Name for the state |
@@ -69,7 +69,7 @@ Creating state machines like this is the **better practice**.
 
 Adds a new state to the state machine.
 
-| Arguments | Type | Description |
+| Argument | Type | Description |
 | --- | --- | --- |
 | state | String | Name for the state |
 | state_struct | Struct | State events |
