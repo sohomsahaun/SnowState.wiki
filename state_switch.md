@@ -23,7 +23,7 @@ This switches the state to "attack" if the Space key is pressed, performing the 
 ```gml
 if (keyboard_check_pressed(vk_space)) {
   state_switch("attack", true, -1, function() {
-    show_debug_message("Overridden enter event");
+    show_debug_message("Overridden enter event for the attack state");
   });
 }
 ```
