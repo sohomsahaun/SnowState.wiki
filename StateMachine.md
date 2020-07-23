@@ -7,7 +7,7 @@ Handles the state machine for each instance.
 | --- | --- | --- |
 | initial_state | String | Initial state for the state machine |
 | state_name | String | Name for the state |
-| state_struct | Struct | State struct containing the state events |
+| state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
 
 Example:
 ```gml
@@ -72,7 +72,7 @@ Adds a new state to the state machine.
 | Argument | Type | Description |
 | --- | --- | --- |
 | state | String | Name for the state |
-| state_struct | Struct | State events |
+| state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
 
 Returns: N/A
 
