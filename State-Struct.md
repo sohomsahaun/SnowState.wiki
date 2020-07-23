@@ -5,8 +5,6 @@ Contains the events for states.
 
 **Note:** You do not need to define all the events when passing a state struct into [StateMachine](https://github.com/sohomsahaun/SnowState/wiki/StateMachine) or [StateMachine.add](https://github.com/sohomsahaun/SnowState/wiki/StateMachine#addstate-state_struct).
 
-&nbsp;
-
 | Event | Description |
 | --- |  --- |
 | enter | Executes on entering the state |
