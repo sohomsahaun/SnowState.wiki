@@ -18,7 +18,7 @@ This creates a new state machine for the calling instance with the default state
 You can define the states when creating the `StateMachine` as well.
 Example:
 ```gml
-// This is the state machine for oTreasure in the demo project
+// This is the state machine for oTreasure in the demo
 
 state = new StateMachine("closed",
 
