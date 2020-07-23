@@ -19,6 +19,8 @@ You can define the states when creating the `StateMachine` as well.
 Example:
 ```gml
 state = new StateMachine("closed",
+
+  // Closed state
   "closed", {
     enter: function() {
       image_index = 0;
@@ -31,6 +33,8 @@ state = new StateMachine("closed",
         draw_self();
       }
   },
+
+  // Opened state
   "opened", {
     enter: function() {
       image_index = 1;	
@@ -43,6 +47,8 @@ state = new StateMachine("closed",
       draw_self();
     }
   },
+
+  // Empty state
   "empty", {
     enter: function() {
       image_index = 2;
