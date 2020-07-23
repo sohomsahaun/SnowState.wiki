@@ -92,7 +92,7 @@ This adds a new state called "idle" in the state machine.
 
 Executes the function defined for the `enter` event of the state.
 
-Returns: N/A
+**Returns:** N/A
 
 Example:
 
@@ -107,7 +107,7 @@ state.enter();
 
 Executes the function defined for the `step` event of the state. This should be called in the Step event of an instance to execute the step event of the states.
 
-Returns: N/A
+**Returns:** N/A
 
 Example:
 
@@ -121,7 +121,7 @@ state.step();
 
 Executes the function defined for the `draw` event of the state. This should be called in the Draw event of an instance to execute the draw event of the states.
 
-Returns: N/A
+**Returns:** N/A
 
 Example:
 
@@ -136,7 +136,7 @@ state.draw();
 
 Executes the function defined for the `leave` event of the state.
 
-Returns: N/A
+**Returns:** N/A
 
 Example:
 
@@ -151,7 +151,7 @@ state.leave();
 
 Returns the number of steps the current state has been running for
 
-Returns: Real
+**Returns:** Real
 
 Example:
 ```gml
@@ -165,7 +165,7 @@ This gets the time the current state has been running for, and stores in a varia
 
 Returns the current state the system is in
 
-Returns: String
+**Returns:** String
 
 Example:
 ```gml
@@ -181,7 +181,7 @@ This checks if the current state of the calling state is "opened"; if so, it swi
 
 Returns the previous state the system was in
 
-Returns: String
+**Returns:** String
 
 Example:
 ```gml
