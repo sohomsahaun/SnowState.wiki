@@ -3,6 +3,8 @@ _Type : Function_
 
 Switches the state, performing the leave event for the current state and enter event for the next state by default. You can override the declared functions or have them not perform at all.
 
+**Returns:** N/A
+
 | Argument | Type | Description |
 | --- | --- | --- |
 | state | String | State to switch to |
