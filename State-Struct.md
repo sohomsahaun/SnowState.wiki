@@ -3,7 +3,7 @@ _Type : Struct_
 
 Contains the events for states.
 
-**Note:** You do not need to define all the events when passing a state struct into `StateMachine` or `state.add()`.
+**Note:** You do not need to define all the events when passing a state struct into [StateMachine](https://github.com/sohomsahaun/SnowState/wiki/StateMachine) or [StateMachine.add](https://github.com/sohomsahaun/SnowState/wiki/StateMachine#addstate-state_struct).
 
 &nbsp;
 
@@ -34,10 +34,9 @@ state.add("hit", {
   },
   draw: function() {
     var _ww = 6, _hh = 24, _height = 2;
-    draw_healthbar(x-_ww, y-_hh, x+_ww, y-_hh+_height, (hp/hpMax)*100,
-                   c_black, c_red, c_green, 0, true, true);
+    draw_healthbar(x-_ww, y-_hh, x+_ww, y-_hh+_height, (hp/hpMax)*100, c_black, c_red, c_green, 0, true, true);
     draw_self();
   }
 });
 ```
-This adds a "hit" state to a `state`, an instance of StateMachine created previously.
+This adds a "hit" state to `state`, an instance of StateMachine created previously.
