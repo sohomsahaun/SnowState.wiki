@@ -7,7 +7,7 @@ Returns the current state an instance is in (if applicable), "undefined" otherwi
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| id | Instance ID | Instance to get the state of |
+| id | Instance ID | Instance to get the current state of |
 
 &nbsp;
 
