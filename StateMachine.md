@@ -1,5 +1,5 @@
 # StateMachine(initial_state, [state_name, state_struct])
-_Type : Constructor_
+_Type : Struct_
 
 Handles the state machine for each instance.
 
