@@ -1,4 +1,4 @@
-# State Struct
+# Anonymous State Struct
 _Type : Struct_
 
 Contains the events for states.
