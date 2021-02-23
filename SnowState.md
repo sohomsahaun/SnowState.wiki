@@ -314,4 +314,4 @@ Returns an array filled with the state history.
 var _history = state.get_history();
 show_debug_message(_history);
 ```
-This gets the state history and logs it in the debug console.
+This gets the state history and logs the array in the debug console.
