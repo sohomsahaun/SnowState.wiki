@@ -1,5 +1,5 @@
 * [Home](https://github.com/sohomsahaun/SnowState/wiki)
-* Structs
+* SnowState
     * [Configuration](https://github.com/sohomsahaun/SnowState/wiki/Configuration)
     * [SnowState and methods](https://github.com/sohomsahaun/SnowState/wiki/SnowState)
     * [Anonymous State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct)
