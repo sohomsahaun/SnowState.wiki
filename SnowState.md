@@ -53,7 +53,7 @@ state = new SnowState("idle", false);
 
 &nbsp;
 
-## Basic
+## Basics
 ### add(state_name, state_struct)
 
 Adds a new state to the state machine.
