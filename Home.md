@@ -9,7 +9,7 @@ SnowState is a robust finite state machine for GameMaker Studio 2.3+. It's easy 
 
 ## Documentation
 * [Configuration](https://github.com/sohomsahaun/SnowState/wiki/Configuration)
-* [SnowState and SnowState Methods](https://github.com/sohomsahaun/SnowState/wiki/SnowState)
+* [SnowState and methods](https://github.com/sohomsahaun/SnowState/wiki/SnowState)
 * [Anonymous State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct)
 
 ## Author
