@@ -265,10 +265,10 @@ Checks if history is being tracked or not.
 ```gml
 if (state.history_is_enabled()) {
   var _history = state.get_history();
-  show_debug_message(state.get_history());
+  show_debug_message(_history);
 }
 ```
-This checks if history is getting tracked for `state`. If so, it logs the history in the debug console.
+This checks if history is getting tracked for `state`. If so, it logs the history in the Output log.
 
 &nbsp;
 
@@ -311,7 +311,9 @@ Returns an array filled with the state history.
 **Example:**
 
 ```gml
-var _history = state.get_history();
-show_debug_message(_history);
+if (state.history_is_enabled()) {
+  var _history = state.get_history();
+  show_debug_message(_history);
+}
 ```
-This gets the state history and logs the array in the debug console.
+This checks if history is getting tracked for `state`. If so, it logs the history in the Output log.
