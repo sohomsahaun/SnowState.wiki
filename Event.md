@@ -202,7 +202,7 @@ state.name_it();
 ## Default Event Functions
 Notice the first example in the previous section. We used the same `draw` event for all the states. That's a bit... redundant, right? We can fix this. [SnowState.event_set_default_method](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) is a lifesaver!
 
-Our example becomes:
+The example becomes:
 
 ```gml
 state = new SnowState("idle");
