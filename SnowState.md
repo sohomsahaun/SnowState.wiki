@@ -37,7 +37,7 @@ state = new SnowState("idle", false);
     * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
-    * [get_time()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_time)
+    * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
 2. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
@@ -150,17 +150,21 @@ This checks if the calling state was in "idle" state just before the current sta
 
 &nbsp;
 
-### get_time()
+### get_time([seconds])
 
-Returns the number of steps the current state has been running for.
+Returns the number of steps (or seconds) the current state has been running for.
 
 **Returns:** Real
 
+| Argument | Type | Description |
+| --- | --- | --- |
+| [seconds] | boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** false |
+
 **Example:**
 ```gml
-time = state.get_time();
+time = state.get_time(true);
 ```
-This gets the time the current state has been running for, and stores in a variable `time`.
+This gets the time (in seconds) the current state has been running for, and stores in a variable `time`.
 
 &nbsp;
 
