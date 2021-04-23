@@ -177,7 +177,7 @@ Sets the default function of an event for all states. This method should be call
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| event | String | Event to set the default method for |
+| event | String | [Event](https://github.com/sohomsahaun/SnowState/wiki/Event) to set the default function of |
 | function | Function | Default function for the event |
 
 **Example:**
