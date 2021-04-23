@@ -39,7 +39,7 @@ state = new SnowState("idle", false);
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_time)
 2. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
-    * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#event_set_default_functionevent-function)
+    * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
 3. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
