@@ -39,9 +39,8 @@ state = new SnowState("idle", false);
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_time)
 2. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
+    * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#event_set_default_functionevent-function)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
-    * [step()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#step)
-    * [draw()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#draw)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
 3. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
     * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
@@ -166,9 +165,31 @@ This gets the time the current state has been running for, and stores in a varia
 &nbsp;
 
 ## Events
+### event_set_default_function(event, function)
+
+Sets the default function of an event for all states. This method should be called before defining any state.
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| event | String | Event to set the default method for |
+| function | Function | Default function for the event |
+
+**Example:**
+
+```gml
+state.event_set_default_method("draw", function() {
+  draw_self();
+});
+```
+
+&nbsp;
+
+
 ### enter()
 
-Executes the function defined for the `enter` event of the state.
+Executes the function defined for the `enter` event of the state. This event is built-in.
 
 **Returns:** SnowState
 
@@ -181,38 +202,9 @@ state.enter();
 &nbsp;
 
 
-### step()
-
-Executes the function defined for the `step` event of the state. This should be called in the Step event of an instance to execute the step event of the states.
-
-**Returns:** SnowState
-
-**Example:**
-
-```gml
-state.step();
-```
-
-&nbsp;
-
-### draw()
-
-Executes the function defined for the `draw` event of the state. This should be called in the Draw event of an instance to execute the draw event of the states.
-
-**Returns:** SnowState
-
-**Example:**
-
-```gml
-state.draw();
-```
-
-&nbsp;
-
-
 ### leave()
 
-Executes the function defined for the `leave` event of the state.
+Executes the function defined for the `leave` event of the state. This event is built-in.
 
 **Returns:** SnowState
 
