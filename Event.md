@@ -236,3 +236,11 @@ state.add("walk", {
 });
 ```
 
+You can also override the default method.
+```gml
+state.add("invisible", {
+  draw: function() {}
+});
+```
+
+This will not draw anything in the "invisible" state.
