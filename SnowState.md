@@ -158,7 +158,7 @@ Returns the number of steps (or seconds) the current state has been running for.
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| [seconds] | boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** false |
+| [seconds] | Boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** false |
 
 **Example:**
 ```gml
