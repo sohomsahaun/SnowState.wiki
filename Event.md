@@ -8,8 +8,8 @@ Events are functions that define the sets of behavior for each state. Events are
 Conceptually, events can be seen as GameMaker events (e.g. Create, Clean Up, Step, Draw GUI End), except user-defined events in SnowState needs to be called manually. Built-in events execute automatically, but you can choose to manually execute them or not execute them at all.
 
 As you might already guess, there are two types of events:
-1. [Built-in Events](https://github.com/sohomsahaun/SnowState/wiki/Event/_edit#built-in-events)
-2. [User-defined Events](https://github.com/sohomsahaun/SnowState/wiki/Event/_edit#user-defined-events)
+1. [Built-in Events](https://github.com/sohomsahaun/SnowState/wiki/Event#built-in-events)
+2. [User-defined Events](https://github.com/sohomsahaun/SnowState/wiki/Event#user-defined-events)
 
 Other concept(s):
 1. [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event#default-event-functions)
