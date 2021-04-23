@@ -144,12 +144,63 @@ state.end_step();
 state.draw();
 ```
 
-Note that you do not need to declare the events in every state. It's enough to declare the events in the states where you need them. For example, `end_step` and `leave` events are not declared in the "idle" state, and `enter` event is not declared in the "walk" state.
+Note that:
+
+- You do not need to declare the events in every state. It's enough to declare the events in the states where you need them. For example, `end_step` and `leave` events are not declared in the "idle" state, and `enter` event is not declared in the "walk" state.
+
+- You do not need to name the events the same as the GameMaker events. You don't even need actual events to execute the events!
+```gml
+/// Create
+state = new SnowState("idle");
+
+state.add("idle", {
+  enter: function() {
+    color = c_blue;
+  },
+  whatever: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (angle == 60) state.something_weird();
+    if (player_has_moved) state.change("walk");
+  },
+  something_weird: function() {
+    show_debug_message("Woah!");
+  }
+  name_it: function() {
+    draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
+  }
+});
+
+state.add("walk", {
+  whatever: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (!player_has_moved) state.change("idle");
+  },
+  i_want_to: function() {
+    x = player.x;
+    y = player.y;
+  },
+  name_it: function() {
+    draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
+  },
+  leave: function() {
+    color = c_white;
+  },
+});
+
+/// Step
+state.whatever();
+
+/// End Step
+state.i_want_to();
+
+/// Draw
+state.name_it();
+```
 
 &nbsp;
 
 ## Default Event Functions
-Notice the example above. We used the same `draw` event for all the states. That's a bit... redundant, right? We can fix this. [SnowState.event_set_default_method](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) is a lifesaver!
+Notice the first example in the previous section. We used the same `draw` event for all the states. That's a bit... redundant, right? We can fix this. [SnowState.event_set_default_method](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) is a lifesaver!
 
 Our example becomes:
 
@@ -184,3 +235,4 @@ state.add("walk", {
   }
 });
 ```
+
