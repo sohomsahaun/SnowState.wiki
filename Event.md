@@ -7,14 +7,20 @@ Events are functions that define the sets of behavior for each state. Events are
 
 Conceptually, events can be seen as GameMaker events (e.g. Create, Clean Up, Step, Draw GUI End), except user-defined events in SnowState needs to be called manually. Built-in events execute automatically, but you can choose to manually execute them or not execute them at all.
 
+As you might already guess, there are two types of events:
+1. [Built-in Events](https://github.com/sohomsahaun/SnowState/wiki/Event/_edit#built-in-events)
+2. [User-defined Events](https://github.com/sohomsahaun/SnowState/wiki/Event/_edit#user-defined-events)
+
+Other concept(s):
+1. [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event/default-event-functions)
+
 &nbsp;
 
-**Built-in Events:**
+## Built-in Events
 
-| Event | Description |
-| --- |  --- |
-| enter | Executes on entering a state |
-| leave | Executes on leaving a state |
+There are two built-in events:
+1. `enter`: Executes upon entering a state. Can be thought of as the "Create" event for a state.
+2. `leave`: Executes upon leaving a state. Can be thought of as the "Destroy" event for a state.
 
 &nbsp;
 
@@ -82,3 +88,99 @@ state.change("yeet", function() {}, function() {});
 ```
 
 This does not execute any of the `enter` and `leave` events.
+
+&nbsp;
+
+## User-defined Events
+You can define your own events which need to be called manually. The event names could not be similar to the built-in members of [SnowState](https://github.com/sohomsahaun/SnowState/wiki/SnowState). It will throw an error if you try to do so.
+
+The intended use for events is to organize what will happen in a GameMaker object event.
+
+```gml
+/// Create
+state = new SnowState("idle");
+
+state.add("idle", {
+  enter: function() {
+    color = c_blue;
+  },
+  step: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (player_has_moved) state.change("walk");
+  },
+  draw: function() {
+    draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
+  }
+});
+
+state.add("walk", {
+  step: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (!player_has_moved) state.change("idle");
+  },
+  end_step: function() {
+    x = player.x;
+    y = player.y;
+  },
+  draw: function() {
+    draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
+  },
+  leave: function() {
+    color = c_white;
+  },
+});
+```
+
+`enter`, `end_step` and `draw` are user-defined events, so those have to be executed manually. In the actual GameMaker events in the object, we call the events:
+
+```gml
+/// Step
+state.step();
+
+/// End Step
+state.end_step();
+
+/// Draw
+state.draw();
+```
+
+Note that you do not need to declare the events in every state. It's enough to declare the events in the states where you need them. For example, `end_step` and `leave` events are not declared in the "idle" state, and `enter` event is not declared in the "walk" state.
+
+&nbsp;
+
+## Default Event Functions
+Notice the example above. We used the same `draw` event for all the states. That's a bit... redundant, right? We can fix this. [SnowState.event_set_default_method](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) is a lifesaver!
+
+Our example becomes:
+
+```gml
+state = new SnowState("idle");
+
+state.event_set_default_method("draw", function() {
+    draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
+});
+
+state.add("idle", {
+  enter: function() {
+    color = c_blue;
+  },
+  step: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (player_has_moved) state.change("walk");
+  }
+});
+
+state.add("walk", {
+  step: function() {
+    angle = point_direction(x, y, mouse_x, mouse_y);
+    if (!player_has_moved) state.change("idle");
+  },
+  end_step: function() {
+    x = player.x;
+    y = player.y;
+  },
+  leave: function() {
+    color = c_white;
+  }
+});
+```
