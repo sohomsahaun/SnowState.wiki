@@ -3,9 +3,9 @@ _Type : Function_
 
 &nbsp;
 
-Events are functions that define the sets of behavior for each state. Conceptually, events can be seen as GameMaker events (e.g. Create, Clean Up, Step, Draw GUI End), except user-defined events in SnowState needs to be called manually.
+Events are functions that define the sets of behavior for each state. Events are declared in the [state struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) for each state.
 
-Built-in events execute automatically, but you can choose to manually execute them or not execute them at all.
+Conceptually, events can be seen as GameMaker events (e.g. Create, Clean Up, Step, Draw GUI End), except user-defined events in SnowState needs to be called manually. Built-in events execute automatically, but you can choose to manually execute them or not execute them at all.
 
 &nbsp;
 
