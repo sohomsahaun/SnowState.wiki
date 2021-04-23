@@ -1,16 +1,9 @@
 # Anonymous State Struct
 _Type : Struct_
 
-Contains the events for states.
+Contains the [event](https://github.com/sohomsahaun/SnowState/wiki/Event)-function pairs for states.
 
 **Note:** You do not need to define all the events when passing a state struct into [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct).
-
-| Event | Description |
-| --- |  --- |
-| enter | Executes on entering the state |
-| step | Executes every step of the state, should be used as the Step event |
-| draw | Executes every step of the state, should be used as the Draw event |
-| leave | Executes on leaving the state |
 
 &nbsp;
 
