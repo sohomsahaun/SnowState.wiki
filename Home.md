@@ -5,7 +5,7 @@ SnowState is a robust finite state machine for GameMaker Studio 2.3+. It's easy 
 * Create, Step, Draw -- all events in one place!
 * Control the behavior of instances (or structs) easily
 * State history
-* [Fluent interface](https://en.wikipedia.org/wiki/Fluent_interface)
+* Fluent interface
 
 ## Documentation
 * [Configuration](https://github.com/sohomsahaun/SnowState/wiki/Configuration)
