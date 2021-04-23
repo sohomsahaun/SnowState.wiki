@@ -12,7 +12,7 @@ As you might already guess, there are two types of events:
 2. [User-defined Events](https://github.com/sohomsahaun/SnowState/wiki/Event/_edit#user-defined-events)
 
 Other concept(s):
-1. [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event/default-event-functions)
+1. [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event#default-event-functions)
 
 &nbsp;
 
