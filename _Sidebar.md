@@ -1,4 +1,4 @@
-* [Wiki](https://github.com/sohomsahaun/SnowState/wiki)
+* [Home](https://github.com/sohomsahaun/SnowState/wiki)
 * SnowState
     * [Configuration](https://github.com/sohomsahaun/SnowState/wiki/Configuration)
     * [SnowState() and methods](https://github.com/sohomsahaun/SnowState/wiki/SnowState)
