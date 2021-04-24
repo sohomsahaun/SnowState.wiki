@@ -183,7 +183,7 @@ Sets the default function of an event for all states. This method should be call
 **Example:**
 
 ```gml
-state.event_set_default_method("draw", function() {
+state.event_set_default_function("draw", function() {
   draw_self();
 });
 ```
