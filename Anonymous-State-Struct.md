@@ -1,9 +1,9 @@
 # Anonymous State Struct
 _Type : Struct_
 
-Contains the [event](https://github.com/sohomsahaun/SnowState/wiki/Event)-function pairs for states.
+Contains the [events](https://github.com/sohomsahaun/SnowState/wiki/Event) for each state.
 
-**Note:** You do not need to define all the events when passing a state struct into [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct).
+**Note:** You do not need to define all events used by other states when passing a state struct into [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct). It is enough to use the ones that are needed.
 
 &nbsp;
 
