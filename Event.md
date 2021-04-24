@@ -202,14 +202,14 @@ state.name_it();
 ## Default Event Functions
 Notice the first example in the previous section. We used the same `draw` event for all the states. That's a bit redundant, right? No worries, we can fix this.
 
-Introducing... [SnowState.event_set_default_method](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)!
+Introducing... [SnowState.event_set_default_function](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)!
 
 The example can be updated to:
 
 ```gml
 state = new SnowState("idle");
 
-state.event_set_default_method("draw", function() {
+state.event_set_default_function("draw", function() {
     draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
 });
 
@@ -238,7 +238,7 @@ state.add("walk", {
 });
 ```
 
-You can also override the default method.
+You can also override the default function.
 ```gml
 state.add("invisible", {
   draw: function() {}
