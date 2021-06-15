@@ -39,7 +39,7 @@ state = new SnowState("idle", false);
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
-    * [add_child(parent_state_name, state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_child)
+    * [add_child(parent_state_name, state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
 3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
@@ -175,31 +175,43 @@ This gets the time (in seconds) the current state has been running for, and stor
 ## Inheritance
 ### add_child(parent_state_name, state_name, state_struct)
 
-Description
+Adds a new state to the state machine, as a child to the parent state.
 
 **Returns:** SnowState
 
 **Example:**
 
 ```gml
-
+state.add("walk", "walk_faster", {
+  enter: function() {
+    state.inherit();
+    spd = 6;
+  }
+});
 ```
+This creates a new state "walk_faster", and inherits all the events from the parent state "walk".
+The enter event is overriden.
 
 &nbsp;
 
 
-
 ### inherit()
 
-Description
+Executes the current event of the parent state. The functionality is similar to GameMaker's built-in `event_inhertied()`.
 
 **Returns:** SnowState
 
 **Example:**
 
 ```gml
-
+state.add("walk", "walk_faster", {
+  enter: function() {
+    state.inherit();
+    spd = 6;
+  }
+});
 ```
+This executes the `enter` event of the "walk" state in the `enter` event of the "walk_faster" state.
 
 &nbsp;
 
