@@ -190,7 +190,7 @@ state.add("walk", "walk_faster", {
 });
 ```
 This creates a new state "walk_faster", and inherits all the events from the parent state "walk".
-The enter event is overriden.
+The `enter` event is overridden.
 
 &nbsp;
 
