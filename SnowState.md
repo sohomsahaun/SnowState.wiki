@@ -122,7 +122,7 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 
 Returns the current state the system is in.
 
-**Returns:** String
+**Returns:** String (or `undefined`)
 
 **Example:**
 ```gml
@@ -138,7 +138,7 @@ This checks if the current state of the calling state is "opened"; if so, it swi
 
 Returns the previous state the system was in.
 
-**Returns:** String
+**Returns:** String (or `undefined`)
 
 **Example:**
 ```gml
