@@ -38,11 +38,14 @@ state = new SnowState("idle", false);
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
-2. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
+2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
+    * [add_child(parent_state_name, state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_child)
+    * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
+3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
-3. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
+4. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
     * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
     * [history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
     * [history_is_enabled()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_is_enabled)
@@ -167,6 +170,40 @@ time = state.get_time(true);
 This gets the time (in seconds) the current state has been running for, and stores in a variable `time`.
 
 &nbsp;
+
+
+## Inheritance
+### add_child(parent_state_name, state_name, state_struct)
+
+Description
+
+**Returns:** SnowState
+
+**Example:**
+
+```gml
+
+```
+
+&nbsp;
+
+
+
+### inherit()
+
+Description
+
+**Returns:** SnowState
+
+**Example:**
+
+```gml
+
+```
+
+&nbsp;
+
+
 
 ## Events
 ### event_set_default_function(event, function)
