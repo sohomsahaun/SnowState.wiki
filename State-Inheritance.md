@@ -50,6 +50,6 @@ state
     });
 ```
 This creates two states, where "walk_faster" state is the child of "walk" state; and hence, inherits all the events of "walk" state.
-The `enter` event of the "walk_faster" state is overridden.
+The `enter` event of the "walk_faster" state has been overridden.
 
 &nbsp;
