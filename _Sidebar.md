@@ -5,3 +5,4 @@
 * Concepts
     * [Anonymous State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct)
     * [Event](https://github.com/sohomsahaun/SnowState/wiki/Event)
+    * [State Inheritance](https://github.com/sohomsahaun/SnowState/wiki/State-Inheritance)
