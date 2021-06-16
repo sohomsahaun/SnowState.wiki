@@ -1,7 +1,8 @@
 # State Inheritance
 
-The concept of state inheritance is similar to GameMaker's object inheritance. You can inherit all the events from the parent state. The inherited events can be overridden.
-Obviously, the parent state needs to be declared before the child state.
+The concept of state inheritance is similar to GameMaker's object inheritance.
+
+You can inherit all the events from the parent state. The inherited events can be overridden. Obviously, the parent state needs to be declared before the child state.
 
 **Example:**
 ```gml
