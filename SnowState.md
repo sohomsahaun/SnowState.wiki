@@ -35,6 +35,7 @@ state = new SnowState("idle", false);
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
     * [add(state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
+    * [is(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#isstate_name)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
@@ -121,6 +122,24 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 
 &nbsp;
 
+
+### is(state_name)
+
+Returns `true` if state_name is the current state or a parent of the current state, and `false` otherwise.
+
+**Returns:** Boolean
+
+**Example:**
+```gml
+if (state.is("opened")) {
+  state.change("closed");
+}
+```
+This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
+
+&nbsp;
+
+
 ### get_current_state()
 
 Returns the current state the system is in.
@@ -133,9 +152,10 @@ if (state.get_current_state() == "opened") {
   state.change("closed");
 }
 ```
-This checks if the current state of the calling state is "opened"; if so, it switches to the "closed" state.
+This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
 
 &nbsp;
+
 
 ### get_previous_state()
 
@@ -149,9 +169,10 @@ if (state.get_previous_state() == "idle") {
   state.change("run");
 }
 ```
-This checks if the calling state was in "idle" state just before the current state; if so, it switches to the "run" state.
+This checks if the state machine was in "idle" state just before the current state; if so, it switches to the "run" state.
 
 &nbsp;
+
 
 ### get_time([seconds])
 
