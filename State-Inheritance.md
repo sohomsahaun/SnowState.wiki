@@ -68,3 +68,9 @@ The `enter` event of the "walk_faster" state has been overridden.
 &nbsp;
 
 ## Multilevel Inheritance
+This means that child states can have child states too. Go bonkers!
+
+**Example:**
+```gml
+// Thinking of a good example to put here
+```
