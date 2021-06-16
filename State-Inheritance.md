@@ -3,9 +3,9 @@
 State inheritance is a powerful tool to organize the states in a state machine.
 
 The following concepts have been discussed:
-* [Basics](https://github.com/sohomsahaun/SnowState/wiki/Event#basics)
-* [Overridding Events](https://github.com/sohomsahaun/SnowState/wiki/Event#overriding-events)
-* [Multilevel Inheritance](https://github.com/sohomsahaun/SnowState/wiki/Event#multilevel-inheritance)
+* [Basics](https://github.com/sohomsahaun/SnowState/wiki/State-Inheritance#basics)
+* [Overridding Events](https://github.com/sohomsahaun/SnowState/wiki/State-Inheritance#overriding-events)
+* [Multilevel Inheritance](https://github.com/sohomsahaun/SnowState/wiki/State-Inheritance#multilevel-inheritance)
 
 &nbsp;
 
