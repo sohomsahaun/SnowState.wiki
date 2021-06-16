@@ -1,13 +1,12 @@
 # State Inheritance
 
-The concept of state inheritance is similar to GameMaker's object inheritance.
-
-You need to define the parent state first, and then the child state. The child state inherits all the events from the parent event.
+The concept of state inheritance is similar to GameMaker's object inheritance. You can inherit all the events from the parent state. The inherited events can be overridden.
+Obviously, the parent state needs to be declared before the child state.
 
 **Example:**
 ```gml
 /// Create
-state = new SnowState("walk_but_faster");
+state = new SnowState("walk_child");
 state
   .add("walk", {
     enter: function() {
@@ -15,24 +14,42 @@ state
       sprite_index = sWalk;
     },
     step: function() {
-      shaun_spalding_collision_code();
+      move_and_collide(spd);
     }
   })
-  .add_child("walk", "walk_but_faster", {});
+  .add_child("walk", "walk_child", {});
 
 /// Step
 state.step();
 ```
-This creates "walk" state, which is a parent of the "walk_but_faster" state.
-In the Step event, the `step` event of "walk_but_faster" state is called.
-
+This creates two states, where "walk_child" state is the child of "walk" state; and hence, inherits all the events of "walk" state.
+In the Step event, the `step` event of "walk_child" state is called.
 
 &nbsp;
 
-Desc
+Obviously, the above example does nothing. As a better example, we can create a walk state where the character's speed is increased. Everything else remains the same.
+To do that, we would only change a speed variable in the `enter` event of the child state.
 
 **Example:**
 ```gml
-
+state = new SnowState("walk_faster");
+state
+  .add("walk", {
+    enter: function() {
+      spd = 3;
+      sprite_index = sWalk;
+    },
+    step: function() {
+      move_and_collide(spd);
+    }
+  })
+  .add_child("walk", "walk_faster", 
+    enter: function() {
+      state.inherit();
+      spd = 5;  // Changing the speed for "walk_faster" state
+    });
 ```
-Notes
+This creates two states, where "walk_faster" state is the child of "walk" state; and hence, inherits all the events of "walk" state.
+The `enter` event of the "walk_faster" state is overridden.
+
+&nbsp;
