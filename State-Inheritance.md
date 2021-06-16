@@ -1,8 +1,19 @@
 # State Inheritance
 
+State inheritance is a powerful tool to organize the states in a state machine.
+
+The following concepts have been discussed:
+* [Basics](https://github.com/sohomsahaun/SnowState/wiki/Event#basics)
+* [Overridding Events](https://github.com/sohomsahaun/SnowState/wiki/Event#overriding-events)
+* [Multilevel Inheritance](https://github.com/sohomsahaun/SnowState/wiki/Event#multilevel-inheritance)
+
+&nbsp;
+
+##Basics
 The concept of state inheritance is similar to GameMaker's object inheritance.
 
 You can inherit all the events from the parent state. The inherited events can be overridden. Obviously, the parent state needs to be declared before the child state.
+
 
 **Example:**
 ```gml
@@ -11,8 +22,8 @@ state = new SnowState("walk_child");
 state
   .add("walk", {
     enter: function() {
-      spd = 3;
       sprite_index = sWalk;
+      spd = 3;
     },
     step: function() {
       move_and_collide(spd);
@@ -28,6 +39,7 @@ In the Step event, the `step` event of "walk_child" state is called.
 
 &nbsp;
 
+## Overriding Events
 Obviously, the above example does nothing. As a better example, we can create a walk state where the character's speed is increased. Everything else remains the same.
 To do that, we would only change a speed variable in the `enter` event of the child state.
 
@@ -54,3 +66,5 @@ This creates two states, where "walk_faster" state is the child of "walk" state;
 The `enter` event of the "walk_faster" state has been overridden.
 
 &nbsp;
+
+## Multilevel Inheritance
