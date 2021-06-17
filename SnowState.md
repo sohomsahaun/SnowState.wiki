@@ -35,7 +35,7 @@ state = new SnowState("idle", false);
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
     * [add(state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
-    * [state_is(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#isstate_name)
+    * [state_is(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
@@ -131,7 +131,7 @@ Returns `true` if state_name is the current state or a parent of the current sta
 
 **Example:**
 ```gml
-if (state.is("opened")) {
+if (state.state_is("opened")) {
   state.change("closed");
 }
 ```
