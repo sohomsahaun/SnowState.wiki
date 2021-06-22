@@ -44,6 +44,7 @@ state = new SnowState("idle", false);
     * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
 3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
+    * [event_exists(event)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_existsevent)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
 4. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
@@ -257,6 +258,29 @@ state.event_set_default_function("draw", function() {
   draw_self();
 });
 ```
+
+&nbsp;
+
+
+### event_exists(event)
+
+Checks if an event exists, and returns how it has been defined.
+
+**Returns:** SNOWSTATE_EVENT
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| event | String | [Event](https://github.com/sohomsahaun/SnowState/wiki/Event) to check|
+
+**Example:**
+
+```gml
+if (state.event_exists("step")) {
+  state.step();
+}
+```
+This checks if the `step` event has been defined in the current event. If so, the event is executed.
+Note that you do not need the check if `step` event is defined in any state in the state machine.
 
 &nbsp;
 
