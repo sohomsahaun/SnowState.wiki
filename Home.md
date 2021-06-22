@@ -19,3 +19,10 @@ SnowState is a robust finite state machine for GameMaker Studio 2.3+. It's easy 
 
 ## Author
 SnowState is written and maintained by [@sohomsahaun](https://twitter.com/sohomsahaun). If you face any issues or have a feature request, please create a [New Issue](https://github.com/sohomsahaun/SnowState/issues)!
+
+## License
+SnowState is released under the [MIT license](https://github.com/sohomsahaun/SnowState/blob/master/LICENSE). That means you can use it for commercial projects, modify or distribute it.
+
+It'd be awesome if you include my name (Sohom Sahaun) in the credits, but this is not compulsory.
+
+I am happy to see what you have created with SnowState! If you make something, let me know!
