@@ -266,7 +266,7 @@ state.event_set_default_function("draw", function() {
 
 Checks if an event exists, and returns how it has been defined.
 
-**Returns:** SNOWSTATE_EVENT
+**Returns:** `SNOWSTATE_EVENT`
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -281,6 +281,14 @@ if (state.event_exists("step")) {
 ```
 This checks if the `step` event has been defined in the current event. If so, the event is executed.
 Note that you do not need the check if `step` event is defined in any state in the state machine.
+
+`SNOWSTATE_EVENT` members:
+| Name | Description |
+| --- | --- |
+| NOT_DEFINED | The event is not defined |
+| DEFINED | The event is defined for the current state |
+| INHERITED | The event is not directly defined for the current state, but inherited from the parent state |
+| DEFAULT | The event is not directly defined for the current state, but it is defined using [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) <br/> |
 
 &nbsp;
 
