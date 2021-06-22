@@ -285,10 +285,10 @@ Note that you do not need the check if `step` event is defined in any state in t
 `SNOWSTATE_EVENT` members:
 | Name | Description | Boolean Context |
 | --- | --- | --- |
-| `.NOT_DEFINED` | The event is not defined for the current state | Falsey |
-| `.DEFINED` | The event is defined for the current state | Truthy |
-| `.INHERITED` | The event is not directly defined for the current state, but inherited from the parent state | Truthy |
-| `.DEFAULT` | The event is not directly defined for the current state, but defined using [event_set_default_function](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) | Truthy |
+| `.NOT_DEFINED` | The event is not defined for the current state | False |
+| `.DEFINED` | The event is defined for the current state | True |
+| `.INHERITED` | The event is not directly defined for the current state, but inherited from the parent state | True |
+| `.DEFAULT` | The event is not directly defined for the current state, but defined using [event_set_default_function](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) | True |
 
 &nbsp;
 
