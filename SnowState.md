@@ -288,7 +288,7 @@ Note that you do not need the check if `step` event is defined in any state in t
 | `.NOT_DEFINED` | The event is not defined |
 | `.DEFINED` | The event is defined for the current state |
 | `.INHERITED` | The event is not directly defined for the current state, but inherited from the parent state |
-| `.DEFAULT` | The event is not directly defined for the current state, but defined using [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) |
+| `.DEFAULT` | The event is not directly defined for the current state, but defined using [event_set_default_function](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function) |
 
 &nbsp;
 
