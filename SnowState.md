@@ -264,7 +264,7 @@ state.event_set_default_function("draw", function() {
 
 ### event_exists(event)
 
-Checks if an event exists, and returns how it has been defined.
+Checks if an event exists for the current state. If it does, the method returns information about how the event has been defined.
 
 **Returns:** `SNOWSTATE_EVENT`
 
