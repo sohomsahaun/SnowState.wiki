@@ -38,7 +38,7 @@ state = new SnowState("idle", false);
     * [state_is(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
-    * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState/_edit#get_timeseconds)
+    * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
     * [add_child(parent_state_name, state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
