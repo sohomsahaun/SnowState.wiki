@@ -204,7 +204,7 @@ Adds a new state to the state machine, as a child to the parent state.
 **Example:**
 
 ```gml
-state.add("walk", "walk_faster", {
+state.add_child("walk", "walk_faster", {
   enter: function() {
     state.inherit();
     spd = 6;
