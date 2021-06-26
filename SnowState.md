@@ -226,7 +226,7 @@ Executes the current event of the parent state. The functionality is similar to 
 **Example:**
 
 ```gml
-state.add("walk", "walk_faster", {
+state.add_child("walk", "walk_faster", {
   enter: function() {
     state.inherit();
     spd = 6;
