@@ -35,7 +35,8 @@ state = new SnowState("idle", false);
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
     * [add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
-    * [state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
+    * [state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
+    * [get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
@@ -142,6 +143,21 @@ if (state.state_is("opened")) {
 }
 ```
 This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
+
+&nbsp;
+
+
+### get_states()
+
+Returns the states defined in the state machine.
+
+**Returns:** Array
+
+**Example:**
+```gml
+statesArray = state.get_states();
+```
+This saves the states defined in the state machine in a variable.
 
 &nbsp;
 
