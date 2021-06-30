@@ -74,5 +74,14 @@ SnowState supports multilevel inheritance, which means that child states can hav
 
 **Example:**
 ```gml
-// Thinking of a good example to put here
+state
+  .add("attack", { /* Events */ })
+    .add_child("attack", "groundAttack", { /* Events */ })
+      .add_child("groundAttack", "groundAttack1", { /* Events */ })
+      .add_child("groundAttack", "groundAttack2", { /* Events */ })
+      .add_child("groundAttack", "groundAttack3", { /* Events */ })
+    .add_child("attack", "airAttack", { /* Events */ })
+      .add_child("airAttack", "airAttack1", { /* Events */ })
+      .add_child("airAttack", "airAttack2", { /* Events */ })
 ```
+This structure is from `oPlayer` in the demo project. Events are not included to keep the code shorter.
