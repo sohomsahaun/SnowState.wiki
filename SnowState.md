@@ -33,14 +33,14 @@ state = new SnowState("idle", false);
 
 ## Methods
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
-    * [add(state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
+    * [add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
-    * [state_is(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
+    * [state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
-    * [add_child(parent_state_name, state_name, state_struct)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
+    * [add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
 3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
@@ -58,7 +58,7 @@ state = new SnowState("idle", false);
 &nbsp;
 
 ## Basics
-### add(state_name, state_struct)
+### add(state_name, [state_struct])
 
 Adds a new state to the state machine.
 
@@ -67,7 +67,7 @@ Adds a new state to the state machine.
 | Argument | Type | Description |
 | --- | --- | --- |
 | state_name | String | Name for the state |
-| state_struct | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events |
+| [state_struct] | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events <br /> **Default:** {} |
 
 **Example:**
 ```gml
@@ -124,11 +124,16 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 &nbsp;
 
 
-### state_is(state_name)
+### state_is(state_name, [state_to_check])
 
 Returns `true` if state_name is the current state or a parent of the current state, and `false` otherwise.
 
 **Returns:** Boolean
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| state_name | String | State check against |
+| [state_to_check] | String | State to check if it is state_name or a child of state_name <br/> **Default:** Current state |
 
 **Example:**
 ```gml
@@ -195,11 +200,17 @@ This gets the time (in seconds) the current state has been running for, and stor
 
 
 ## Inheritance
-### add_child(parent_state_name, state_name, state_struct)
+### add_child(parent_state_name, state_name, [state_struct])
 
 Adds a new state to the state machine, as a child to the parent state.
 
 **Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| parent_state_name | String | Name for the parent state |
+| state_name | String | Name for the child state |
+| [state_struct] | Struct | [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) containing the state events <br /> **Default:** {} |
 
 **Example:**
 
