@@ -8,14 +8,14 @@ _Type : Constructor_
 
 **Example:**
 ```gml
-state = new SnowState("idle");
-state.add("idle", {
+fsm = new SnowState("idle");
+fsm.add("idle", {
     enter: function() {
       sprite_index = sPlayerIdle;
     },
     step: function() {
       if (keyboard_check(vk_right) || keyboard_check(vk_left)) {
-        state.change("walk");
+        fsm.change("walk");
       }
     },
     draw: function() {
@@ -26,7 +26,7 @@ state.add("idle", {
 This creates a new state machine with the default state being "idle" and stores it in a variable called `state`. The `enter` event of "idle" state is called.
 If you do not want to call the `enter` event right away, you need to use the optional argument in the constructor.
 ```gml
-state = new SnowState("idle", false);
+fsm = new SnowState("idle", false);
 ```
 
 &nbsp;
@@ -72,14 +72,14 @@ Adds a new state to the state machine.
 
 **Example:**
 ```gml
-state = new SnowState("idle")
-state.add("idle", {
+fsm = new SnowState("idle")
+fsm.add("idle", {
     enter: function() {
       sprite_index = sPlayerIdle;
     },
     step: function() {
       if (keyboard_check(vk_right) || keyboard_check(vk_left)) {
-        state.change("walk");
+        fsm.change("walk");
       }
     },
     draw: function() {
@@ -107,7 +107,7 @@ Changes the state, performing the leave event for the current state and enter ev
 
 ```gml
 if (keyboard_check_pressed(vk_space)) {
-  state.change("attack");
+  fsm.change("attack");
 }
 ```
 This changes the state to "attack" if the Space key is pressed, performing the `leave` event for the current state and the `enter` event for the "attack" state. 
@@ -115,7 +115,7 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 
 ```gml
 if (keyboard_check_pressed(vk_space)) {
-  state.change("attack", -1, function() {
+  fsm.change("attack", -1, function() {
     show_debug_message("Overridden enter event for the attack state");
   });
 }
@@ -138,8 +138,8 @@ Returns `true` if state_name is the current state or a parent of the current sta
 
 **Example:**
 ```gml
-if (state.state_is("opened")) {
-  state.change("closed");
+if (fsm.state_is("opened")) {
+  fsm.change("closed");
 }
 ```
 This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
@@ -155,7 +155,7 @@ Returns the states defined in the state machine.
 
 **Example:**
 ```gml
-statesArray = state.get_states();
+statesArray = fsm.get_states();
 ```
 This saves the states defined in the state machine in a variable.
 
@@ -170,8 +170,8 @@ Returns the current state the system is in.
 
 **Example:**
 ```gml
-if (state.get_current_state() == "opened") {
-  state.change("closed");
+if (fsm.get_current_state() == "opened") {
+  fsm.change("closed");
 }
 ```
 This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
@@ -187,8 +187,8 @@ Returns the previous state the system was in.
 
 **Example:**
 ```gml
-if (state.get_previous_state() == "idle") {
-  state.change("run");
+if (fsm.get_previous_state() == "idle") {
+  fsm.change("run");
 }
 ```
 This checks if the state machine was in "idle" state just before the current state; if so, it switches to the "run" state.
@@ -208,7 +208,7 @@ Returns the number of steps (or seconds) the current state has been running for.
 
 **Example:**
 ```gml
-time = state.get_time(true);
+time = fsm.get_time(true);
 ```
 This gets the time (in seconds) the current state has been running for, and stores in a variable `time`.
 
@@ -231,9 +231,9 @@ Adds a new state to the state machine, as a child to the parent state.
 **Example:**
 
 ```gml
-state.add_child("walk", "walk_faster", {
+fsm.add_child("walk", "walk_faster", {
   enter: function() {
-    state.inherit();
+    fsm.inherit();
     spd = 6;
   }
 });
@@ -253,9 +253,9 @@ Executes the current event of the parent state. The functionality is similar to 
 **Example:**
 
 ```gml
-state.add_child("walk", "walk_faster", {
+fsm.add_child("walk", "walk_faster", {
   enter: function() {
-    state.inherit();
+    fsm.inherit();
     spd = 6;
   }
 });
@@ -281,7 +281,7 @@ Sets the default function of an event for all states. This method should be call
 **Example:**
 
 ```gml
-state.event_set_default_function("draw", function() {
+fsm.event_set_default_function("draw", function() {
   draw_self();
 });
 ```
@@ -302,8 +302,8 @@ Checks if an event exists for the current state. If it does, the method returns 
 **Example:**
 
 ```gml
-if (state.event_exists("step")) {
-  state.step();
+if (fsm.event_exists("step")) {
+  fsm.step();
 }
 ```
 This checks if the `step` event has been defined in the current event. If so, the event is executed.
@@ -329,7 +329,7 @@ Executes the function defined for the `enter` event of the state. This event is 
 **Example:**
 
 ```gml
-state.enter();
+fsm.enter();
 ```
 
 &nbsp;
@@ -344,7 +344,7 @@ Executes the function defined for the `leave` event of the state. This event is 
 **Example:**
 
 ```gml
-state.leave();
+fsm.leave();
 ```
 
 &nbsp;
@@ -361,7 +361,7 @@ Enables history tracking.
 **Example:**
 
 ```gml
-state.history_enable();
+fsm.history_enable();
 ```
 
 &nbsp;
@@ -375,7 +375,7 @@ Disables history tracking.
 **Example:**
 
 ```gml
-state.history_disable();
+fsm.history_disable();
 ```
 
 &nbsp;
@@ -388,8 +388,8 @@ Checks if history is being tracked or not.
 **Example:**
 
 ```gml
-if (state.history_is_enabled()) {
-  var _history = state.get_history();
+if (fsm.history_is_enabled()) {
+  var _history = fsm.get_history();
   show_debug_message(_history);
 }
 ```
@@ -408,7 +408,7 @@ Sets the maximum storage capacity of state history.
 **Example:**
 
 ```gml
-state.set_history_max_size(10);
+fsm.set_history_max_size(10);
 ```
 
 &nbsp;
@@ -422,7 +422,7 @@ Returns the maximum storage capacity of state history.
 **Example:**
 
 ```gml
-var _size = state.get_history_max_size();
+var _size = fsm.get_history_max_size();
 ```
 
 &nbsp;
@@ -436,8 +436,8 @@ Returns an array filled with the state history.
 **Example:**
 
 ```gml
-if (state.history_is_enabled()) {
-  var _history = state.get_history();
+if (fsm.history_is_enabled()) {
+  var _history = fsm.get_history();
   show_debug_message(_history);
 }
 ```
