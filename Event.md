@@ -31,8 +31,8 @@ Built-in events execute automatically in two cases:
 1. After defining the initial state using [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct).
 
 ```gml
-state = new SnowState("idle");
-state.add("idle", {
+fsm = new SnowState("idle");
+fsm.add("idle", {
   enter: function() {
     show_debug_message("Hello!")
   }
@@ -42,8 +42,8 @@ state.add("idle", {
 You can choose to not execute that automatically using the optional second argument in the [SnowState](https://github.com/sohomsahaun/SnowState/wiki/SnowState#snowstateinitial_state-execute_enter) constructor.
 
 ```gml
-state = new SnowState("idle", false);
-state.add("idle", {
+fsm = new SnowState("idle", false);
+fsm.add("idle", {
   enter: function() {
     show_debug_message("Hello!")
   }
@@ -53,7 +53,7 @@ state.add("idle", {
 And of course, the `enter` event can be invoked manually.
 
 ```gml
-state.enter();  // "Hello!"
+fsm.enter();  // "Hello!"
 ```
 
 &nbsp;
@@ -61,14 +61,14 @@ state.enter();  // "Hello!"
 2. Upon changing the state using [SnowState.change](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func).
 
 ```gml
-state.change("yeet");
+fsm.change("yeet");
 ```
 
 This executes the `leave` event of the current state, changes the state to "yeet", and executes the `enter` event of the "yeet" state.
 You can override both of these events using the optional arguments in the method.
 
 ```gml
-state.change("yeet", function() {
+fsm.change("yeet", function() {
   dead = true;
 });
 ```
@@ -76,7 +76,7 @@ state.change("yeet", function() {
 This overrides the default `leave` event of the current state and executes a different function, setting a variable `dead` to true. The default `enter` event of the "yeet" state is executed.
 
 ```gml
-state.change("yeet", -1, function() {
+fsm.change("yeet", -1, function() {
   yeetLevel = 99;
 });
 ```
@@ -84,7 +84,7 @@ state.change("yeet", -1, function() {
 This executes the default `leave` event of the current state, but overrides the default `enter` event of the "yeet" state and executes a different function, setting a variable `yeetLevel` to 99.
 
 ```gml
-state.change("yeet", function() {}, function() {});
+fsm.change("yeet", function() {}, function() {});
 ```
 
 This does not execute any of the `enter` and `leave` events.
@@ -98,25 +98,25 @@ The intended use for events is to organize what will happen in a GameMaker objec
 
 ```gml
 /// Create
-state = new SnowState("idle");
+fsm = new SnowState("idle");
 
-state.add("idle", {
+fsm.add("idle", {
   enter: function() {
     color = c_blue;
   },
   step: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (player_has_moved) state.change("walk");
+    if (player_has_moved) fsm.change("walk");
   },
   draw: function() {
     draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
   }
 });
 
-state.add("walk", {
+fsm.add("walk", {
   step: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (!player_has_moved) state.change("idle");
+    if (!player_has_moved) fsm.change("idle");
   },
   end_step: function() {
     x = player.x;
@@ -135,13 +135,13 @@ state.add("walk", {
 
 ```gml
 /// Step
-state.step();
+fsm.step();
 
 /// End Step
-state.end_step();
+fsm.end_step();
 
 /// Draw
-state.draw();
+fsm.draw();
 ```
 
 Note that:
@@ -151,16 +151,16 @@ Note that:
 - You do not need to name the events the same as the GameMaker events. You don't even need actual events to execute the events!
 ```gml
 /// Create
-state = new SnowState("idle");
+fsm = new SnowState("idle");
 
-state.add("idle", {
+fsm.add("idle", {
   enter: function() {
     color = c_blue;
   },
   whatever: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (angle == 60) state.something_weird();
-    if (player_has_moved) state.change("walk");
+    if (angle == 60) fsm.something_weird();
+    if (player_has_moved) fsm.change("walk");
   },
   something_weird: function() {
     show_debug_message("Woah!");
@@ -170,10 +170,10 @@ state.add("idle", {
   }
 });
 
-state.add("walk", {
+fsm.add("walk", {
   whatever: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (!player_has_moved) state.change("idle");
+    if (!player_has_moved) fsm.change("idle");
   },
   i_want_to: function() {
     x = player.x;
@@ -188,13 +188,13 @@ state.add("walk", {
 });
 
 /// Step
-state.whatever();
+fsm.whatever();
 
 /// End Step
-state.i_want_to();
+fsm.i_want_to();
 
 /// Draw
-state.name_it();
+fsm.name_it();
 ```
 
 &nbsp;
@@ -207,26 +207,26 @@ Introducing... [SnowState.event_set_default_function](https://github.com/sohomsa
 The example can be updated to:
 
 ```gml
-state = new SnowState("idle");
+fsm = new SnowState("idle");
 
-state.event_set_default_function("draw", function() {
+fsm.event_set_default_function("draw", function() {
     draw_sprite_ext(sprite_index, image_index, 0, 0, 1, 1, angle, color, image_alpha);
 });
 
-state.add("idle", {
+fsm.add("idle", {
   enter: function() {
     color = c_blue;
   },
   step: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (player_has_moved) state.change("walk");
+    if (player_has_moved) fsm.change("walk");
   }
 });
 
-state.add("walk", {
+fsm.add("walk", {
   step: function() {
     angle = point_direction(x, y, mouse_x, mouse_y);
-    if (!player_has_moved) state.change("idle");
+    if (!player_has_moved) fsm.change("idle");
   },
   end_step: function() {
     x = player.x;
@@ -240,7 +240,7 @@ state.add("walk", {
 
 You can also override the default function.
 ```gml
-state.add("invisible", {
+fsm.add("invisible", {
   draw: function() {}
 });
 ```
