@@ -20,8 +20,8 @@ You can inherit all the events from the parent state. The inherited events can b
 **Example:**
 ```gml
 /// Create
-state = new SnowState("walk_child");
-state
+fsm = new SnowState("walk_child");
+fsm
   .add("walk", {
     enter: function() {
       sprite_index = sWalk;
@@ -34,7 +34,7 @@ state
   .add_child("walk", "walk_child", {});
 
 /// Step
-state.step();
+fsm.step();
 ```
 This creates two states, where "walk_child" state is the child of "walk" state; and hence, inherits all the events of "walk" state.
 In the Step event, the `step` event of "walk_child" state is called.
@@ -47,8 +47,8 @@ To do that, we would only change a speed variable in the `enter` event of the ch
 
 **Example:**
 ```gml
-state = new SnowState("walk_faster");
-state
+fsm = new SnowState("walk_faster");
+fsm
   .add("walk", {
     enter: function() {
       spd = 3;
@@ -60,7 +60,7 @@ state
   })
   .add_child("walk", "walk_faster", 
     enter: function() {
-      state.inherit();
+      fsm.inherit();
       spd = 5;  // Changing the speed for "walk_faster" state
     });
 ```
@@ -74,7 +74,7 @@ SnowState supports multilevel inheritance, which means that child states can hav
 
 **Example:**
 ```gml
-state
+fsm
   .add("attack", { /* Events */ })
     .add_child("attack", "groundAttack", { /* Events */ })
       .add_child("groundAttack", "groundAttack1", { /* Events */ })
