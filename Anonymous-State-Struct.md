@@ -11,9 +11,7 @@ Anonymous state structs are structs containing the [events](https://github.com/s
 
 **Example:**
 ```gml
-// This is the "hit" state for oSnake in the demo
-
-state.add("hit", {
+fsm.add("hit", {
   enter: function() {
     sprite_index = sSnakeHit;
     image_index = 0;
@@ -21,7 +19,7 @@ state.add("hit", {
   },
   step: function() {
     if (hspd != 0) hspd = approach(hspd, 0, hitAcc);
-      else state.change("walk");
+      else fsm.change("walk");
     if (place_meeting(x+hspd, y, oWall)) flip();
     move_and_collide();
   },
