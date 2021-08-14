@@ -58,11 +58,12 @@ fsm
       move_and_collide(spd);
     }
   })
-  .add_child("walk", "walk_faster", 
+  .add_child("walk", "walk_faster", {
     enter: function() {
       fsm.inherit();
       spd = 5;  // Changing the speed for "walk_faster" state
-    });
+    }
+  });
 ```
 This creates two states, where "walk_faster" state is the child of "walk" state; and hence, inherits all the events of "walk" state.
 The `enter` event of the "walk_faster" state has been overridden.
