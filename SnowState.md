@@ -52,9 +52,9 @@ fsm = new SnowState("idle", false);
     * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
     * [history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
     * [history_is_enabled()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_is_enabled)
-    * [set_history_max_size(size)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#set_history_max_sizesize)
-    * [get_history_max_size()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_history_max_size)
-    * [get_history()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_history)
+    * [history_set_max_size(size)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_set_max_sizesize)
+    * [history_get_max_size()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get_max_size)
+    * [history_get()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get)
 
 &nbsp;
 
@@ -397,7 +397,7 @@ This checks if history is getting tracked for `state`. If so, it logs the histor
 
 &nbsp;
 
-### set_history_max_size(size)
+### history_set_max_size(size)
 
 Sets the maximum storage capacity of state history.
 
@@ -412,12 +412,12 @@ Sets the maximum storage capacity of state history.
 **Example:**
 
 ```gml
-fsm.set_history_max_size(10);
+fsm.history_set_max_size(10);
 ```
 
 &nbsp;
 
-### get_history_max_size()
+### history_get_max_size()
 
 Returns the maximum storage capacity of state history.
 
@@ -426,12 +426,12 @@ Returns the maximum storage capacity of state history.
 **Example:**
 
 ```gml
-var _size = fsm.get_history_max_size();
+var _size = fsm.history_get_max_size();
 ```
 
 &nbsp;
 
-### get_history()
+### history_get()
 
 Returns an array filled with the state history.
 
@@ -441,7 +441,7 @@ Returns an array filled with the state history.
 
 ```gml
 if (fsm.history_is_enabled()) {
-  var _history = fsm.get_history();
+  var _history = fsm.history_get();
   show_debug_message(_history);
 }
 ```
