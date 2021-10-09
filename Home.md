@@ -1,4 +1,4 @@
-(The documentation is WIP for v3.0.0)
+*The documentation has been updated for v3.0.0, which is planned to be released soon.*
 
 ## About
 SnowState is a robust finite state machine for GameMaker Studio 2.3+. It's easy to set up and keeps all the code neat and organized, just like it should!
