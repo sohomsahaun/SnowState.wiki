@@ -401,7 +401,11 @@ This checks if history is getting tracked for `state`. If so, it logs the histor
 
 Sets the maximum storage capacity of state history.
 
-`size` needs to be at least 1. If a lesser value is passed, the size is set to 1.
+| Argument | Type | Description |
+| --- | --- | --- |
+| size | Real | Maximum size |
+
+`size` needs to be at least 0. If a lesser value is passed, the maximum size is set to 0.
 
 **Returns:** SnowState
 
