@@ -98,8 +98,8 @@ Changes the state, performing the leave event for the current state and enter ev
 | Argument | Type | Description |
 | --- | --- | --- |
 | state_name | String | State to switch to |
-| [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to -1 <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
-| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to -1 <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
+| [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
 
 &nbsp;
 
