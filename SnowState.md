@@ -40,11 +40,13 @@ fsm = new SnowState("idle", false);
     * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
+    * [set_time(time, [seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timetime-seconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
     * [add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
 3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
     * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
+    * [event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function)
     * [event_exists(event)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_existsevent)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
@@ -98,8 +100,8 @@ Changes the state, performing the leave event for the current state and enter ev
 | Argument | Type | Description |
 | --- | --- | --- |
 | state_name | String | State to switch to |
-| [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to `SNOWSTATE_EVENT_DEFAULT_FUNCTION` <br /> **Default:** `SNOWSTATE_EVENT_DEFAULT_FUNCTION` |
-| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `SNOWSTATE_EVENT_DEFAULT_FUNCTION` <br /> **Default:** `SNOWSTATE_EVENT_DEFAULT_FUNCTION` |
+| [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 
 &nbsp;
 
@@ -115,12 +117,14 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 
 ```gml
 if (keyboard_check_pressed(vk_space)) {
-  fsm.change("attack", -1, function() {
+  fsm.change("attack", undefined, function() {
     show_debug_message("Overridden enter event for the attack state");
   });
 }
 ```
 This changes the state to "attack" if the Space key is pressed, performing the `leave` event for the current state and overriding the `enter` event for the "attack" state. 
+
+If you want to call the actual function in the overridden function, you need to use the [.event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function) method.
 
 &nbsp;
 
@@ -215,6 +219,26 @@ This gets the time (in seconds) the current state has been running for, and stor
 &nbsp;
 
 
+### set_time(time, [seconds])
+
+Sets the number of steps (or seconds) the current state has been running for.
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| time | Real | Duration the current state has been running for |
+| [seconds] | Boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** false |
+
+**Example:**
+```gml
+fsm.set_time(0);
+```
+This resets the current state duration.
+
+&nbsp;
+
+
 ## Inheritance
 ### add_child(parent_state_name, state_name, [state_struct])
 
@@ -283,6 +307,27 @@ Sets the default function of an event for all states. This method should be call
 ```gml
 fsm.event_set_default_function("draw", function() {
   draw_self();
+});
+```
+
+&nbsp;
+
+### event_get_current_function()
+
+**Note:** This function is meant to be used only when the default leave/enter events are overridden in the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
+
+Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event).
+
+**Returns:** function
+
+**Example:**
+
+```gml
+fsm.change("run", undefined, function() {
+  var _func = event_get_current_function();
+  do_something_before_entering_run_state();
+  _func();  // Enter event for the "run" state
+  do_something_after_entering_run_state();
 });
 ```
 
