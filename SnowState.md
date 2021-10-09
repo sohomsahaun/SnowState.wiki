@@ -93,7 +93,7 @@ This adds a new state called "idle" in the state machine.
 
 &nbsp;
 ### change(state_name, [leave_func], [enter_func])
-Changes the state, performing the leave event for the current state and enter event for the next state by default. You can override the declared functions.
+Changes the state, performing the leave event for the current state and enter event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
 
 **Returns:** SnowState
 
@@ -124,7 +124,7 @@ if (keyboard_check_pressed(vk_space)) {
 ```
 This changes the state to "attack" if the Space key is pressed, performing the `leave` event for the current state and overriding the `enter` event for the "attack" state. 
 
-If you want to call the actual function in the overridden function, you need to use the [.event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function) method.
+If you want to call the state's leave/enter event function in the overriding function, you need to use the [.event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function) method.
 
 &nbsp;
 
@@ -314,9 +314,9 @@ fsm.event_set_default_function("draw", function() {
 
 ### event_get_current_function()
 
-**Note:** This function is meant to be used only when the default leave/enter events are overridden in the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
+> **NOTE:** <br /> This function is meant to be used only when the default leave/enter events are overridden in the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
-Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event).
+Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event). For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
 
 **Returns:** function
 
@@ -324,9 +324,7 @@ Returns the event function defined for the leave event of the current state (whe
 
 ```gml
 fsm.change("run", undefined, function() {
-  var _func = event_get_current_function();
-  do_something_before_entering_run_state();
-  _func();  // Enter event for the "run" state
+  (event_get_current_function())();  // Enter event for the "run" state
   do_something_after_entering_run_state();
 });
 ```
