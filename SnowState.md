@@ -98,8 +98,8 @@ Changes the state, performing the leave event for the current state and enter ev
 | Argument | Type | Description |
 | --- | --- | --- |
 | state_name | String | State to switch to |
-| [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
-| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/Anonymous-State-Struct) |
+| [leave_func] | Function | Custom leave event for the state <br /> For the default event, set it to `SNOWSTATE_EVENT_DEFAULT_FUNCTION` <br /> **Default:** `SNOWSTATE_EVENT_DEFAULT_FUNCTION` |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `SNOWSTATE_EVENT_DEFAULT_FUNCTION` <br /> **Default:** `SNOWSTATE_EVENT_DEFAULT_FUNCTION` |
 
 &nbsp;
 
@@ -127,7 +127,7 @@ This changes the state to "attack" if the Space key is pressed, performing the `
 
 ### state_is(state_name, [state_to_check])
 
-Returns `true` if state_name is the current state or a parent of the current state, and `false` otherwise.
+Returns `true` if state_name is state_to_check or a parent of state_to_check, and `false` otherwise.
 
 **Returns:** Boolean
 
