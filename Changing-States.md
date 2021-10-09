@@ -1,9 +1,9 @@
 We can change the state of a SnowState instance using the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
 When changing a state, we can:
-- [Use a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#using-the-states-leaveenter-event)
+- [Use a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#using-a-states-leaveenter-event)
 - [Use custom leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#using-custom-leaveenter-event)
-- [Extend a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-the-states-leaveenter-event)
+- [Extend a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event)
 
 &nbsp;
 
