@@ -486,7 +486,7 @@ Returns an array filled with the state history.
 
 ```gml
 if (fsm.history_is_enabled()) {
-  var _history = fsm.history_get();
+  var _history = fsm.get_history();
   show_debug_message(_history);
 }
 ```
