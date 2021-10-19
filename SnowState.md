@@ -270,7 +270,7 @@ The `enter` event is overridden.
 
 ### inherit()
 
-Executes the current event of the parent state. The functionality is similar to GameMaker's built-in `event_inhertied()`.
+Executes the current event of the parent state. The functionality is similar to GameMaker's built-in `event_inherited()`.
 
 **Returns:** SnowState
 
