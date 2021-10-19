@@ -131,7 +131,7 @@ fsm.add("walk", {
 });
 ```
 
-`enter`, `end_step` and `draw` are user-defined events, so those have to be executed manually. In the actual GameMaker events in the object, we call the events:
+`step`, `end_step` and `draw` are user-defined events, so those have to be executed manually. In the actual GameMaker events in the object, we call the events:
 
 ```gml
 /// Step
