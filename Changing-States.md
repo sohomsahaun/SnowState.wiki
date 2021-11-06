@@ -1,14 +1,32 @@
 We can change the state of a SnowState instance using the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
+&nbsp;
+
+> **NOTE:** <br />
+The following examples assume that the system **fsm** is in state **A**, and we are changing that to state **B**.
+
+&nbsp;
+
+Calling `fsm.change()` changes the state immediately, but it still runs the rest of the event. To prevent the event from running any following code, you can end the event immediately when changing the state.
+```gml
+// In state "A"
+if (some_condition) {
+  fsm.change("B");
+  return;
+}
+```
+or simply:
+```gml
+// In state "A"
+if (some_condition) return fsm.change("B");
+```
+
+&nbsp;
+
 When changing a state, we can:
 - [Use a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#using-a-states-leaveenter-event)
 - [Use custom leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#using-custom-leaveenter-event)
 - [Extend a state's leave/enter event](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event)
-
-&nbsp;
-
-> **NOTE:** <br />
-The following examples assume that the system is in state **A**, and we are changing that to state **B**.
 
 &nbsp;
 
