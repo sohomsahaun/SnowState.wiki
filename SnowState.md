@@ -1,3 +1,7 @@
+*Note: The documentation is being updated for v3.0.0, which will be released soon.*
+
+&nbsp;
+
 # SnowState(initial_state, [execute_enter])
 _Type : Constructor_
 
@@ -50,7 +54,13 @@ fsm = new SnowState("idle", false);
     * [event_exists(event)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_existsevent)
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
-4. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
+4. [Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggered-transitions)
+    * [add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])](link)
+    * [add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](link)
+    * [add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](link)
+    * [transition_exists(transition_name, source_state)](link)
+    * [trigger(transition_name)](link)
+5. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
     * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
     * [history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
     * [history_is_enabled()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_is_enabled)
@@ -60,12 +70,13 @@ fsm = new SnowState("idle", false);
 
 &nbsp;
 
+
 ## Basics
 ### add(state_name, [state_struct])
 
 Adds a new state to the state machine.
 
-**Returns:** N/A
+**Returns:** SnowState
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -93,7 +104,7 @@ This adds a new state called "idle" in the state machine.
 
 &nbsp;
 ### change(state_name, [leave_func], [enter_func])
-Changes the state, performing the leave event for the current state and enter event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
+Changes the state, performing the `leave` event for the current state and `enter` event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
 
 **Returns:** SnowState
 
@@ -101,7 +112,7 @@ Changes the state, performing the leave event for the current state and enter ev
 | --- | --- | --- |
 | state_name | String | State to switch to |
 | [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
-| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 
 &nbsp;
 
@@ -112,7 +123,7 @@ if (keyboard_check_pressed(vk_space)) {
   fsm.change("attack");
 }
 ```
-This changes the state to "attack" if the Space key is pressed, performing the `leave` event for the current state and the `enter` event for the "attack" state. 
+This changes the state to "attack" if the Space key is pressed, performing the `leave` event for the current state and the `enter` event for the "attack" state.
 
 
 ```gml
@@ -289,7 +300,6 @@ This executes the `enter` event of the "walk" state in the `enter` event of the 
 &nbsp;
 
 
-
 ## Events
 ### event_set_default_function(event, function)
 
@@ -318,7 +328,7 @@ fsm.event_set_default_function("draw", function() {
 
 Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event). For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
 
-**Returns:** function
+**Returns:** Function
 
 **Example:**
 
@@ -389,6 +399,55 @@ Executes the function defined for the `leave` event of the state. This event is 
 ```gml
 fsm.leave();
 ```
+
+&nbsp;
+
+
+## Triggered Transitions
+### add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])
+
+Adds a transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| transition_name | String | Name of the transition |
+| source_state | String | State to switch from |
+| dest_state | String | State to switch to |
+| [condition] | Function | Condition for the transition <br /> **Default:** `function() { return true; }` |
+| [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+
+**Example:**
+
+```gml
+fsm.add_transition("t_attack", "idle", "attack", function() { return hasSword; });
+```
+This adds a transition named "t_attack". Once triggered, if the system is in the "idle" state, it checks if the character has a sword. If they do, the state is changed to "attack", performing the `leave` event for the "idle" state and the `enter` event for the "attack" state.
+
+&nbsp;
+
+### add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])
+
+Adds a wildcard transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| transition_name | String | Name of the transition |
+| dest_state | String | State to switch to |
+| [condition] | Function | Condition for the transition <br /> **Default:** `function() { return true; }` |
+| [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+
+**Example:**
+
+```gml
+fsm.add_wildcard_transition("stop", "idle");
+```
+This adds a transition named "stop". Once triggered, no matter what state the system is in, it changes to the "idle" state, performing the `leave` event for the current state and the `enter` event for the "idle" state.
 
 &nbsp;
 
