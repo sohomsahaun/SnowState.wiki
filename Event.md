@@ -15,6 +15,11 @@ Other concept(s):
 
 &nbsp;
 
+> **NOTE:** <br />
+  The following examples use manual state changing. You can read more about it in [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
+
+&nbsp;
+
 ## Built-in Events
 
 There are two built-in events:
