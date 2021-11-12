@@ -62,8 +62,8 @@ Transitions are not executed automatically. We have to trigger a transition usin
 **Example:**
 ```gml
 fsm
-  .add("A", { /* State Struct for A */ }
-  .add("B", { /* State Struct for B */ }
+  .add("A", { /* State Struct for A */ })
+  .add("B", { /* State Struct for B */ })
   .add_transition("t_example", "A", "B", function() { return some_condition; });
 ```
 and later, somewhere, we say:
