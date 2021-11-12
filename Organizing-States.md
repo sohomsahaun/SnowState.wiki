@@ -12,7 +12,7 @@ The following examples assume that the system **fsm** has been defined beforehan
 ## Changing States
 We can change states in two ways:
 1. [Manually](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-manually)
-2. [Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-using-triggered-transitions)
+2. [Using Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-using-triggered-transitions)
 
 &nbsp;
 
@@ -105,13 +105,15 @@ or simply
 // In state "A"
 fsm.change("B");
 ```
-**Example (Trigger):**
+**Example (Triggered Transition):**
 ```gml
-fsm.trigger("t_example", "A", "B", function() { return true; }, undefined, undefined);
+fsm.add_transition("t_example", "A", "B", function() { return true; }, undefined, undefined);
+fsm.trigger("t_example");
 ```
 or simply
 ```gml
-fsm.trigger("t_example", "A", "B");
+fsm.add_transition("t_example", "A", "B");
+fsm.trigger("t_example");
 ```
 
 This does the following things (in order):
@@ -136,14 +138,15 @@ fsm.change("B",
   }
 );
 ```
-**Example (Trigger):**
+**Example (Triggered Transition):**
 ```gml
-fsm.trigger("t_example", "A", "B", undefined,
+fsm.add_transition("t_example", "A", "B", undefined,
   undefined,
   function() {
     do_something();
   }
 );
+fsm.trigger("t_example");
 ```
 
 This does the following things (in order):
@@ -164,9 +167,9 @@ fsm.change("B",
   }
 );
 ```
-**Example (Trigger):**
+**Example (Triggered Transition):**
 ```gml
-fsm.trigger("t_example", "A", "B", undefined,
+fsm.add_transition("t_example", "A", "B", undefined,
   function() {
     do_something();
   },
@@ -174,6 +177,7 @@ fsm.trigger("t_example", "A", "B", undefined,
     do_something_else();
   }
 );
+fsm.trigger("t_example");
 ```
 
 This does the following things (in order):
@@ -193,12 +197,13 @@ fsm.change("B",
   function() {}
 );
 ```
-**Example (Trigger):**
+**Example (Triggered Transition):**
 ```gml
-fsm.trigger("t_example", "A", "B", undefined,
+fsm.add_transition("t_example", "A", "B", undefined,
   undefined,
   function() {}
 );
+fsm.trigger("t_example");
 ```
 
 This skips the enter event of state **B**.
@@ -222,9 +227,9 @@ fsm.change("B",
   }
 );
 ```
-**Example (Trigger):**
+**Example (Triggered Transition):**
 ```gml
-fsm.trigger("t_example", "A", "B", undefined,
+fsm.add_transition("t_example", "A", "B", undefined,
   undefined,
   function() {
     var _func = fsm.event_get_current_function();
@@ -233,6 +238,7 @@ fsm.trigger("t_example", "A", "B", undefined,
     do_something_after_enter();
   }
 );
+fsm.trigger("t_example");
 ```
 
 This does the following things (in order):
