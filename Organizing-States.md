@@ -57,7 +57,7 @@ fsm.add("A", {
 ### Changing States Using Triggered Transitions
 We can define transitions using [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func). A transition controls which state(s) should change to which state if some condition is true.
 
-Transitions are not executed automatically. We have to trigger a transition using [.trigger()]() to attempt to execute the transition.
+Transitions are not executed automatically. We have to trigger a transition using [.trigger()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name), which will attempt to execute the transition.
 
 **Example:**
 ```gml
