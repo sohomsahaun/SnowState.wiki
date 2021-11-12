@@ -505,9 +505,9 @@ This checks if the system can perform a "reset" transition from the "idle" state
 
 ### trigger(transition_name)
 
-Triggers a transition.
+Triggers a transition. Returns if the transition has been successfully triggered or not.
 
-**Returns:** `Boolean`
+**Returns:** Boolean
 
 | Argument | Type | Description |
 | --- | --- | --- |
