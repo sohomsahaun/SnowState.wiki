@@ -55,7 +55,7 @@ fsm.add("A", {
 &nbsp;
 
 ### Changing States Using Triggered Transitions
-We can define transitions using [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func). A transition controls which state(s) should change to which state if some condition is true.
+We can define transitions using [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func). A transition defines rules which can allow changing from a state (or multiple states) to a new state, if it passes a condition.
 
 Transitions are not executed automatically. We have to trigger a transition using [.trigger()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name), which will attempt to execute the transition.
 
@@ -72,7 +72,7 @@ If the system is in state "A", triggering the transition "t_example" will change
 &nbsp;
 
 Thing(s) to keep in mind:
-1. Triggers are executed according to the order of their definitions.
+1. Triggers are executed according to the order they are defined.
 2. When using inheritance, transitions defined in the state are prioritized. Then comes the parent's transitions, then the grandparent's transitions... and so on.
 
 &nbsp;
