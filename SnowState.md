@@ -334,7 +334,7 @@ Returns the event function defined for the leave event of the current state (whe
 
 ```gml
 fsm.change("run", undefined, function() {
-  (event_get_current_function())();  // Enter event for the "run" state
+  (fsm.event_get_current_function())();  // Enter event for the "run" state
   do_something_after_entering_run_state();
 });
 ```
