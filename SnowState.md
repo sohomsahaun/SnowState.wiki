@@ -428,6 +428,11 @@ This adds a transition named "t_attack". Once triggered, if the system is in the
 
 Adds a wildcard transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
 
+This is just a shortcut for:
+```gml
+.add_transition(transition_name, SNOWSTATE_WILDCARD_TRANSITION_NAME, dest_state, [condition], [leave_func], [enter_func])
+```
+
 **Returns:** SnowState
 
 | Argument | Type | Description |
@@ -450,6 +455,11 @@ This adds a transition named "stop". Once triggered, no matter what state the sy
 ### .add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])
 
 Adds a reflexive transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
+
+This is just a shortcut for:
+```gml
+.add_transition(transition_name, source_state, SNOWSTATE_REFLEXIVE_TRANSITION_NAME, [condition], [leave_func], [enter_func])
+```
 
 **Returns:** SnowState
 
