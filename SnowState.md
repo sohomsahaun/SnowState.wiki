@@ -37,42 +37,42 @@ fsm = new SnowState("idle", false);
 
 ## Methods
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
-    * [add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
-    * [change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
-    * [state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
-    * [get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
-    * [get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
-    * [get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
-    * [get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
-    * [set_time(time, [seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timetime-seconds)
+    * [.add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
+    * [.change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
+    * [.state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
+    * [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
+    * [.get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
+    * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
+    * [.get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
+    * [.set_time(time, [seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timetime-seconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
-    * [add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
-    * [inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
+    * [.add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
+    * [.inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
 3. [Events](https://github.com/sohomsahaun/SnowState/wiki/SnowState#events)
-    * [event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
-    * [event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function)
-    * [event_exists(event)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_existsevent)
-    * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
-    * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
+    * [.event_set_default_function(event, function)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)
+    * [.event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function)
+    * [.event_exists(event)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_existsevent)
+    * [.enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
+    * [.leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
 4. [Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggered-transitions)
-    * [add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func)
-    * [add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_wildcard_transitiontransition_name-dest_state-condition-leave_func-enter_func)
-    * [add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_reflexive_transitiontransition_name-source_state-condition-leave_func-enter_func)
-    * [transition_exists(transition_name, source_state)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#transition_existstransition_name-source_state)
-    * [trigger(transition_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name)
+    * [.add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func)
+    * [.add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_wildcard_transitiontransition_name-dest_state-condition-leave_func-enter_func)
+    * [.add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_reflexive_transitiontransition_name-source_state-condition-leave_func-enter_func)
+    * [.transition_exists(transition_name, source_state)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#transition_existstransition_name-source_state)
+    * [.trigger(transition_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name)
 5. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
-    * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
-    * [history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
-    * [history_is_enabled()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_is_enabled)
-    * [history_set_max_size(size)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_set_max_sizesize)
-    * [history_get_max_size()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get_max_size)
-    * [history_get()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get)
+    * [.history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
+    * [.history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
+    * [.history_is_enabled()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_is_enabled)
+    * [.history_set_max_size(size)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_set_max_sizesize)
+    * [.history_get_max_size()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get_max_size)
+    * [.history_get()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_get)
 
 &nbsp;
 
 
 ## Basics
-### add(state_name, [state_struct])
+### .add(state_name, [state_struct])
 
 Adds a new state to the state machine.
 
@@ -103,7 +103,7 @@ fsm.add("idle", {
 This adds a new state called "idle" in the state machine.
 
 &nbsp;
-### change(state_name, [leave_func], [enter_func])
+### .change(state_name, [leave_func], [enter_func])
 Changes the state, performing the `leave` event for the current state and `enter` event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
 
 **Returns:** SnowState
@@ -140,7 +140,7 @@ If you want to call the state's leave/enter event function in the overriding fun
 &nbsp;
 
 
-### state_is(state_name, [state_to_check])
+### .state_is(state_name, [state_to_check])
 
 Returns `true` if state_name is state_to_check or a parent of state_to_check, and `false` otherwise.
 
@@ -162,7 +162,7 @@ This checks if the current state of the state machine is "opened"; if so, it swi
 &nbsp;
 
 
-### get_states()
+### .get_states()
 
 Returns the states defined in the state machine.
 
@@ -177,7 +177,7 @@ This saves the states defined in the state machine in a variable.
 &nbsp;
 
 
-### get_current_state()
+### .get_current_state()
 
 Returns the current state the system is in.
 
@@ -194,7 +194,7 @@ This checks if the current state of the state machine is "opened"; if so, it swi
 &nbsp;
 
 
-### get_previous_state()
+### .get_previous_state()
 
 Returns the previous state the system was in.
 
@@ -211,7 +211,7 @@ This checks if the state machine was in "idle" state just before the current sta
 &nbsp;
 
 
-### get_time([seconds])
+### .get_time([seconds])
 
 Returns the number of steps (or seconds) the current state has been running for.
 
@@ -230,7 +230,7 @@ This gets the time (in seconds) the current state has been running for, and stor
 &nbsp;
 
 
-### set_time(time, [seconds])
+### .set_time(time, [seconds])
 
 Sets the number of steps (or seconds) the current state has been running for.
 
@@ -251,7 +251,7 @@ This resets the current state duration.
 
 
 ## Inheritance
-### add_child(parent_state_name, state_name, [state_struct])
+### .add_child(parent_state_name, state_name, [state_struct])
 
 Adds a new state to the state machine, as a child to the parent state.
 
@@ -279,7 +279,7 @@ The `enter` event is overridden.
 &nbsp;
 
 
-### inherit()
+### .inherit()
 
 Executes the current event of the parent state. The functionality is similar to GameMaker's built-in `event_inherited()`.
 
@@ -301,7 +301,7 @@ This executes the `enter` event of the "walk" state in the `enter` event of the 
 
 
 ## Events
-### event_set_default_function(event, function)
+### .event_set_default_function(event, function)
 
 Sets the default function of an event for all states. This method should be called before defining any state.
 
@@ -322,7 +322,7 @@ fsm.event_set_default_function("draw", function() {
 
 &nbsp;
 
-### event_get_current_function()
+### .event_get_current_function()
 
 > **NOTE:** <br /> This function is meant to be used only when the default leave/enter events are overridden in the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
@@ -342,7 +342,7 @@ fsm.change("run", undefined, function() {
 &nbsp;
 
 
-### event_exists(event)
+### .event_exists(event)
 
 Checks if an event exists for the current state. If it does, the method returns information about how the event has been defined.
 
@@ -373,7 +373,7 @@ Note that you do not need the check if `step` event is defined in any state in t
 &nbsp;
 
 
-### enter()
+### .enter()
 
 Executes the function defined for the `enter` event of the state. This event is built-in.
 
@@ -388,7 +388,7 @@ fsm.enter();
 &nbsp;
 
 
-### leave()
+### .leave()
 
 Executes the function defined for the `leave` event of the state. This event is built-in.
 
@@ -404,7 +404,7 @@ fsm.leave();
 
 
 ## Triggered Transitions
-### add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])
+### .add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])
 
 Adds a transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
 
@@ -428,7 +428,7 @@ This adds a transition named "t_attack". Once triggered, if the system is in the
 
 &nbsp;
 
-### add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])
+### .add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])
 
 Adds a wildcard transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
 
@@ -451,7 +451,7 @@ This adds a transition named "stop". Once triggered, no matter what state the sy
 
 &nbsp;
 
-### add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])
+### .add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])
 
 Adds a reflexive transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
 
@@ -474,7 +474,7 @@ This adds a transition named "reset". Once triggered, if the system is in "idle"
 
 &nbsp;
 
-### transition_exists(transition_name, source_state)
+### .transition_exists(transition_name, source_state)
 
 Checks if a transition exists from a state.
 
@@ -503,7 +503,7 @@ This checks if the system can perform a "reset" transition from the "idle" state
 
 &nbsp;
 
-### trigger(transition_name)
+### .trigger(transition_name)
 
 Triggers a transition. Returns if the transition has been successfully triggered or not.
 
@@ -527,7 +527,7 @@ This checks if the system can perform a "reset" transition from the "idle" state
 
 ## History
 
-### history_enable()
+### .history_enable()
 
 Enables history tracking.
 
@@ -541,7 +541,7 @@ fsm.history_enable();
 
 &nbsp;
 
-### history_disable()
+### .history_disable()
 
 Disables history tracking.
 
@@ -554,7 +554,8 @@ fsm.history_disable();
 ```
 
 &nbsp;
-### history_is_enabled()
+
+### .history_is_enabled()
 
 Checks if history is being tracked or not.
 
@@ -572,7 +573,7 @@ This checks if history is getting tracked for `state`. If so, it logs the histor
 
 &nbsp;
 
-### history_set_max_size(size)
+### .history_set_max_size(size)
 
 Sets the maximum storage capacity of state history.
 
@@ -592,7 +593,7 @@ fsm.history_set_max_size(10);
 
 &nbsp;
 
-### history_get_max_size()
+### .history_get_max_size()
 
 Returns the maximum storage capacity of state history.
 
@@ -606,7 +607,7 @@ var _size = fsm.history_get_max_size();
 
 &nbsp;
 
-### history_get()
+### .history_get()
 
 Returns an array filled with the state history.
 
