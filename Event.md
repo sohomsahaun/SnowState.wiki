@@ -33,7 +33,7 @@ Built-in events execute automatically in two cases:
 
 &nbsp;
 
-1. After defining the initial state using [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct).
+1. After defining the initial state using [.add()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct).
 
 ```gml
 fsm = new SnowState("idle");
@@ -63,7 +63,7 @@ fsm.enter();  // "Hello!"
 
 &nbsp;
 
-2. Upon changing the state using [SnowState.change](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func).
+2. Upon changing the state using [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func).
 
 ```gml
 fsm.change("yeet");
@@ -224,7 +224,7 @@ This will show the value of counter increasing in the output log when the system
 ## Default Event Functions
 Notice the first example in the previous section. We used the same `draw` event for all the states. That's a bit redundant, right? No worries, we can fix this.
 
-Introducing... [SnowState.event_set_default_function](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)!
+Introducing... [.event_set_default_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_set_default_functionevent-function)!
 
 The example can be updated to:
 
