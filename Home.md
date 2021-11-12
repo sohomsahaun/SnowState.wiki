@@ -28,7 +28,7 @@ SnowState is originally written and maintained by Sohom Sahaun ([@sohomsahaun](h
 Thanks to everyone who used SnowState, reported bugs, made feature requests, and opened issues. 🎉 
 
 ## Support
-If you face any issues or have a feature request, please create a [New Issue](https://github.com/sohomsahaun/SnowState/issues)!
+If you face any issues, have a feature request, or find a typo in the documentation, please create a [New Issue](https://github.com/sohomsahaun/SnowState/issues)!
 
 ## License
 SnowState is released under the [MIT license](https://github.com/sohomsahaun/SnowState/blob/master/LICENSE). That means you can use it any way you want, which includes using it for commercial projects. It will be awesome if you include my name (Sohom Sahaun) in the credits, but this is not compulsory.
