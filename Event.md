@@ -207,14 +207,14 @@ fsm.name_it();
 ## Arguments in Event Functions
 You can pass arguments in event functions!
 ```gml
+/// Create
 fsm.add("count_up", {
   count: function(_something) {
     show_debug_message(_something);
   }
 });
-```
-```gml
-/// Step event
+
+/// Step
 fsm.count(counter++);
 ```
 This will show the value of counter increasing in the output log when the system is in "count_up" state.
