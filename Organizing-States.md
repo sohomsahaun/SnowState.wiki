@@ -35,7 +35,7 @@ Thing(s) to keep in mind:
 1. Calling `fsm.change()` changes the state immediately, but it still runs the rest of the event. To prevent the event from running any following code, you can end the event immediately when changing the state.
 ```gml
 fsm.add("A", {
-  step: function() {
+  some_event: function() {
     if (some_condition) {
       fsm.change("B");
       return;
@@ -46,7 +46,7 @@ fsm.add("A", {
 or simply
 ```gml
 fsm.add("A", {
-  step: function() {
+  some_event: function() {
     if (some_condition) return fsm.change("B");
   }
 }
