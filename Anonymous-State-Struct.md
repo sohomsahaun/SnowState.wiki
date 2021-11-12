@@ -5,7 +5,7 @@ _Type : Struct_
 
 Anonymous state structs are structs containing the [events](https://github.com/sohomsahaun/SnowState/wiki/Event) for a state.
 
-**Note:** You do not need to define all events used by other states when passing a state struct into [SnowState.add](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct). It is enough to use the ones that are needed.
+**Note:** You do not need to define all events used by other states when passing a state struct into [.add()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct). It is enough to use the ones that are needed.
 
 &nbsp;
 
