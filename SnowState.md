@@ -104,7 +104,7 @@ This adds a new state called "idle" in the state machine.
 
 &nbsp;
 ### .change(state_name, [leave_func], [enter_func])
-Changes the state, performing the `leave` event for the current state and `enter` event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
+Changes the state, performing the `leave` event for the current state and `enter` event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
 
 **Returns:** SnowState
 
@@ -326,7 +326,7 @@ fsm.event_set_default_function("draw", function() {
 
 > **NOTE:** <br /> This function is meant to be used only when the default leave/enter events are overridden in the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
-Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event). For more information, you can read an in-depth discussion about [Changing States](https://github.com/sohomsahaun/SnowState/wiki/Changing-States#extending-a-states-leaveenter-event).
+Returns the event function defined for the leave event of the current state (when overriding the leave event) or the enter event of the next state (when overriding the enter event). For more information, you can read an in-depth discussion about [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
 
 **Returns:** Function
 
