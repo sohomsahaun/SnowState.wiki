@@ -1,4 +1,3 @@
-# Anonymous State Struct
 _Type : Struct_
 
 &nbsp;
