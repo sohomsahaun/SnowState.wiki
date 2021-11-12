@@ -1,5 +1,3 @@
-# State Inheritance
-
 State inheritance is a powerful tool to organize the states in a state machine. You can use this feature to create common behavior for states and have other states inherit the behavior.
 
 The methods dealing with state inheritance can be found [here](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance).
