@@ -11,7 +11,8 @@ As you might already guess, there are two types of events:
 2. [User-defined Events](https://github.com/sohomsahaun/SnowState/wiki/Event#user-defined-events)
 
 Other concept(s):
-1. [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event#default-event-functions)
+- [Arguments in Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event#arguments-in-event-functions)
+- [Default Event Functions](https://github.com/sohomsahaun/SnowState/wiki/Event#default-event-functions)
 
 &nbsp;
 
@@ -200,6 +201,23 @@ fsm.i_want_to();
 /// Draw
 fsm.name_it();
 ```
+
+&nbsp;
+
+## Arguments in Event Functions
+You can pass arguments in event functions!
+```gml
+fsm.add("count_up", {
+  count: function(_something) {
+    show_debug_message(_something);
+  }
+});
+```
+```gml
+/// Step event
+fsm.count(counter++);
+```
+This will show the value of counter increasing in the output log when the system is in "count_up" state.
 
 &nbsp;
 
