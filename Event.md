@@ -76,7 +76,7 @@ fsm.change("yeet", function() {
 This overrides the default `leave` event of the current state and executes a different function, setting a variable `dead` to true. The default `enter` event of the "yeet" state is executed.
 
 ```gml
-fsm.change("yeet", -1, function() {
+fsm.change("yeet", undefined, function() {
   yeetLevel = 99;
 });
 ```
