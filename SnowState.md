@@ -1,7 +1,3 @@
-*Note: The documentation is being updated for v3.0.0, which is planned to be released soon.*
-
-&nbsp;
-
 # SnowState(initial_state, [execute_enter])
 _Type : Constructor_
 
