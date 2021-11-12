@@ -19,9 +19,7 @@ SnowState is a robust finite state machine for GameMaker Studio 2.3+. It's easy 
 * [State Inheritance](https://github.com/sohomsahaun/SnowState/wiki/State-Inheritance)
 
 ## Credits
-SnowState is originally written and maintained by Sohom Sahaun ([@sohomsahaun](https://twitter.com/sohomsahaun)).
-<br />
-Thanks to Yuan Gao ([@mesetatron](https://twitter.com/mesetatron)) for their contributions.
+SnowState is originally written and maintained by Sohom Sahaun ([@sohomsahaun](https://twitter.com/sohomsahaun)), with contributions from Yuan Gao ([@mesetatron](https://twitter.com/mesetatron)).
 <br />
 Thanks to everyone who used SnowState, reported bugs, made feature requests, and opened issues. 🎉 
 
