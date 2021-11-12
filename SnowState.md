@@ -1,4 +1,4 @@
-*Note: The documentation is being updated for v3.0.0, which will be released soon.*
+*Note: The documentation is being updated for v3.0.0, which is planned to be released soon.*
 
 &nbsp;
 
@@ -55,11 +55,11 @@ fsm = new SnowState("idle", false);
     * [enter()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#enter)
     * [leave()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#leave)
 4. [Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggered-transitions)
-    * [add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])](link)
-    * [add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](link)
-    * [add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](link)
-    * [transition_exists(transition_name, source_state)](link)
-    * [trigger(transition_name)](link)
+    * [add_transition(transition_name, source_state, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func)
+    * [add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_wildcard_transitiontransition_name-dest_state-condition-leave_func-enter_func)
+    * [add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_reflexive_transitiontransition_name-source_state-condition-leave_func-enter_func)
+    * [transition_exists(transition_name, source_state)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#transition_existstransition_name-source_state)
+    * [trigger(transition_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name)
 5. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
     * [history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
     * [history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
@@ -448,6 +448,79 @@ Adds a wildcard transition, which can be triggered to change the state under a g
 fsm.add_wildcard_transition("stop", "idle");
 ```
 This adds a transition named "stop". Once triggered, no matter what state the system is in, it changes to the "idle" state, performing the `leave` event for the current state and the `enter` event for the "idle" state.
+
+&nbsp;
+
+### add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])
+
+Adds a reflexive transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| transition_name | String | Name of the transition |
+| source_state | String | State to switch from |
+| [condition] | Function | Condition for the transition <br /> **Default:** `function() { return true; }` |
+| [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+
+**Example:**
+
+```gml
+fsm.add_reflexive_transition("reset", ["idle", "running"]);
+```
+This adds a transition named "reset". Once triggered, if the system is in "idle" or "running" state, it changes the state to itself, that is, resets the state, performing the `leave` and `enter` events for the current state.
+
+&nbsp;
+
+### transition_exists(transition_name, source_state)
+
+Checks if a transition exists from a state.
+
+**Returns:** `SNOWSTATE_TRIGGER`
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| transition_name | String | Name of the transition |
+| source_state | String | State to check transition from |
+
+**Example:**
+
+```gml
+if (fsm.transition_exists("reset", "idle")) {
+  fsm.trigger("reset");
+}
+```
+This checks if the system can perform a "reset" transition from the "idle" state. If so, it triggers the "reset" transition.
+
+`SNOWSTATE_TRIGGER` members:
+| Name | Description | Boolean Context |
+| --- | --- | --- |
+| `.NOT_DEFINED` | The transition is not defined for the state | False |
+| `.DEFINED` | The transition is defined for the state | True |
+| `.INHERITED` | The transition is not directly defined for the state, but inherited from an ancestor state | True |
+
+&nbsp;
+
+### trigger(transition_name)
+
+Triggers a transition.
+
+**Returns:** `Boolean`
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| transition_name | String | Name of the transition |
+
+**Example:**
+
+```gml
+if (fsm.transition_exists("reset", "idle")) {
+  fsm.trigger("reset");
+}
+```
+This checks if the system can perform a "reset" transition from the "idle" state. If so, it triggers the "reset" transition.
 
 &nbsp;
 
