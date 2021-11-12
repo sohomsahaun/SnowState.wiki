@@ -430,7 +430,8 @@ Adds a wildcard transition, which can be triggered to change the state under a g
 
 This is just a shortcut for:
 ```gml
-.add_transition(transition_name, SNOWSTATE_WILDCARD_TRANSITION_NAME, dest_state, [condition], [leave_func], [enter_func])
+.add_transition(transition_name, SNOWSTATE_WILDCARD_TRANSITION_NAME, dest_state,
+                [condition], [leave_func], [enter_func])
 ```
 
 **Returns:** SnowState
@@ -458,7 +459,8 @@ Adds a reflexive transition, which can be triggered to change the state under a 
 
 This is just a shortcut for:
 ```gml
-.add_transition(transition_name, source_state, SNOWSTATE_REFLEXIVE_TRANSITION_NAME, [condition], [leave_func], [enter_func])
+.add_transition(transition_name, source_state, SNOWSTATE_REFLEXIVE_TRANSITION_NAME,
+                [condition], [leave_func], [enter_func])
 ```
 
 **Returns:** SnowState
