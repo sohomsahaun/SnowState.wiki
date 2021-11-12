@@ -77,6 +77,11 @@ Thing(s) to keep in mind:
 
 &nbsp;
 
+![Comparison](https://user-images.githubusercontent.com/27750907/141502586-901b797a-a205-4c2c-8877-3ad5ca5f743a.png)
+<p align="center"><i>Simple comparsion between two ways of changing states</i></p>
+
+&nbsp;
+
 
 ## Execution Flow
 When changing a state, we can:
