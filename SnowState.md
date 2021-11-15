@@ -369,9 +369,9 @@ Note that you do not need the check if `step` event is defined in any state in t
 &nbsp;
 
 
-### .enter()
+### .enter([args])
 
-Executes the function defined for the `enter` event of the state. This event is built-in.
+Executes the function defined for the `enter` event of the state. This event is built-in. You can read more about it in [Event](https://github.com/sohomsahaun/SnowState/wiki/Event).
 
 **Returns:** SnowState
 
@@ -384,9 +384,9 @@ fsm.enter();
 &nbsp;
 
 
-### .leave()
+### .leave([args])
 
-Executes the function defined for the `leave` event of the state. This event is built-in.
+Executes the function defined for the `leave` event of the state. This event is built-in. You can read more about it in [Event](https://github.com/sohomsahaun/SnowState/wiki/Event).
 
 **Returns:** SnowState
 
