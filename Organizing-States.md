@@ -76,7 +76,7 @@ Thing(s) to keep in mind:
 
 &nbsp;
 
-![Comparison](https://user-images.githubusercontent.com/27750907/141725292-0f81b929-f786-4631-b881-ab3bc9e26725.png)
+![Comparison](https://user-images.githubusercontent.com/27750907/141725383-331fca0f-b282-4a97-b5ab-16e08880802c.png)
 <p align="center"><i>Simple comparsion between two ways of changing states</i></p>
 
 &nbsp;
