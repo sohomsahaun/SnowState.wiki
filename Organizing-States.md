@@ -11,13 +11,13 @@ The following examples assume that the system **fsm** has been defined beforehan
 
 ## Changing States
 We can change states in two ways:
-1. [Manually](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-manually)
+1. [Directly](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-directly)
 2. [Using Triggered Transitions](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States#changing-states-using-triggered-transitions)
 
 &nbsp;
 
-### Changing States Manually
-We can change the state of a SnowState instance manually using the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
+### Changing States Directly
+We can change the state of a SnowState instance directly using the [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func) method.
 
 **Example:**
 ```gml
@@ -97,7 +97,7 @@ Obviously, this is the default behavior.
 
 &nbsp;
 
-**Example (Manual):**
+**Example (Direct):**
 ```gml
 // In state "A"
 fsm.change("B", undefined, undefined);
@@ -130,7 +130,7 @@ We can choose to execute custom leave/enter events by overriding the default one
 <br />`leave_func` lets us execute a custom function instead of the leave event of state **A**.
 <br />`enter_func` lets us execute a custom function instead of the enter event of state **B**.
 
-**Example (Manual):**
+**Example (Direct):**
 ```gml
 // In state "A"
 fsm.change("B",
@@ -157,7 +157,7 @@ This does the following things (in order):
 3. Executes a function, which:
     1. Executes a function `do_something`
 
-**Example (Manual):**
+**Example (Direct):**
 ```gml
 // In state "A"
 fsm.change("B",
@@ -191,7 +191,7 @@ This does the following things (in order):
 
 Overriding can also be used to skip a state's leave/enter event. We can pass an empty function.
 
-**Example (Manual):**
+**Example (Direct):**
 ```gml
 // In state "A"
 fsm.change("B",
@@ -216,7 +216,7 @@ This skips the enter event of state **B**.
 Sometimes, we want to execute some code on top of a state's leave/enter event. To do so, we need to fetch the state's leave/enter event using the [.event_get_current_function()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#event_get_current_function) method, and then we can call it wherever we want in the function. <br />
 Calling `.leave()` or `.enter()` doesn't work here since these are overridden already!
 
-**Example (Manual):**
+**Example (Direct):**
 ```gml
 // In state "A"
 fsm.change("B",
