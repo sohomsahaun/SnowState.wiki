@@ -17,7 +17,7 @@ Other concept(s):
 &nbsp;
 
 > **NOTE:** <br />
-  The following examples use manual state changing. You can read more about it in [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
+  The following examples use the direct method of changing states. You can read more about it in [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
 
 &nbsp;
 
