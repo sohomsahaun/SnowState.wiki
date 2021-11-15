@@ -22,7 +22,6 @@ We can change the state of a SnowState instance directly using the [.change()](h
 **Example:**
 ```gml
 fsm.add("A", {
-  /* State Struct for A */
   some_event: function() {
     if (some_condition) fsm.change("B");
   }
@@ -55,7 +54,7 @@ fsm.add("A", {
 &nbsp;
 
 ### Changing States Using Triggered Transitions
-We can define transitions using [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func). A transition defines rules which can allow changing from a state (or multiple states) to a new state, if it passes a condition.
+A transition defines rules which can allow changing from a state (or multiple states) to a new state, if it passes a condition. We can define transitions using [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_transitiontransition_name-source_state-dest_state-condition-leave_func-enter_func).
 
 Transitions are not executed automatically. We have to trigger a transition using [.trigger()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name), which will attempt to execute the transition.
 
@@ -77,7 +76,7 @@ Thing(s) to keep in mind:
 
 &nbsp;
 
-![Comparison](https://user-images.githubusercontent.com/27750907/141526766-229b673c-5684-4477-b282-a01f3f4e14bf.png)
+![Comparison](https://user-images.githubusercontent.com/27750907/141710947-430c867e-4ade-4a25-bc5a-2d5e38eb21b6.png)
 <p align="center"><i>Simple comparsion between two ways of changing states</i></p>
 
 &nbsp;
