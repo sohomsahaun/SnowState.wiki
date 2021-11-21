@@ -39,8 +39,8 @@ fsm = new SnowState("idle", false);
     * [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
     * [.get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
-    * [.get_time([seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timeseconds)
-    * [.set_time(time, [seconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timetime-seconds)
+    * [.get_time([in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timein-microseconds)
+    * [.set_time(time, [in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timetime-in-microseconds)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
     * [.add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [.inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
@@ -207,35 +207,35 @@ This checks if the state machine was in "idle" state just before the current sta
 &nbsp;
 
 
-### .get_time([seconds])
+### .get_time([in_microseconds])
 
-Returns the number of steps (or seconds) the current state has been running for.
+Returns the number of microseconds (or steps) the current state has been running for.
 
 **Returns:** Real
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| [seconds] | Boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** true |
+| [in_microseconds] | Boolean | Whether to return the time in microseconds (true) or steps (false) <br /> **Default:** true |
 
 **Example:**
 ```gml
 time = fsm.get_time(true);
 ```
-This gets the time (in seconds) the current state has been running for, and stores in a variable `time`.
+This gets the time (in microseconds) the current state has been running for, and stores in a variable `time`.
 
 &nbsp;
 
 
-### .set_time(time, [seconds])
+### .set_time(time, [in_microseconds])
 
-Sets the number of steps (or seconds) the current state has been running for.
+Sets the number of microseconds (or steps) the current state has been running for.
 
 **Returns:** SnowState
 
 | Argument | Type | Description |
 | --- | --- | --- |
 | time | Real | Duration the current state has been running for |
-| [seconds] | Boolean | Whether to return the time in seconds (true) or steps (false) <br /> **Default:** true |
+| [in_microseconds] | Boolean | Whether to set the time in microseconds (true) or steps (false) <br /> **Default:** true |
 
 **Example:**
 ```gml
