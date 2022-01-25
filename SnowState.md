@@ -36,7 +36,7 @@ fsm = new SnowState("idle", false);
     * [.add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [.change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
     * [.state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
-    * [.state_exists(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
+    * [.state_exists(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_existsstate_name)
     * [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
     * [.get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
