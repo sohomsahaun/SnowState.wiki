@@ -36,6 +36,7 @@ fsm = new SnowState("idle", false);
     * [.add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
     * [.change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
     * [.state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
+    * [.state_exists(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name)
     * [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
     * [.get_current_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_current_state)
     * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
@@ -144,7 +145,7 @@ Returns `true` if state_name is state_to_check or a parent of state_to_check, an
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| state_name | String | State check against |
+| state_name | String | State to check against |
 | [state_to_check] | String | State to check if it is state_name or a child of state_name <br/> **Default:** Current state |
 
 **Example:**
@@ -154,6 +155,27 @@ if (fsm.state_is("opened")) {
 }
 ```
 This checks if the current state of the state machine is "opened"; if so, it switches to the "closed" state.
+
+&nbsp;
+
+
+### .state_exists(state_name)
+
+Returns `true` if state_name is defined as a state, and `false` otherwise.
+
+**Returns:** Boolean
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| state_name | String | State check against |
+
+**Example:**
+```gml
+if (fsm.state_exists("somersault")) {
+  fsm.change("somersault");
+}
+```
+This checks if the "somersault" state is defined; if so, it switches to that state.
 
 &nbsp;
 
