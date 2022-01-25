@@ -167,7 +167,7 @@ Returns `true` if state_name is defined as a state, and `false` otherwise.
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| state_name | String | State check against |
+| state_name | String | State to check for |
 
 **Example:**
 ```gml
