@@ -566,7 +566,7 @@ Triggers a transition. Returns if the transition has been successfully triggered
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| transition_name | String | Name of the transition |
+| transition | String/Array | Name of the transition or an array containing names of multiple transitions |
 
 **Example:**
 
