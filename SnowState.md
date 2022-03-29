@@ -42,7 +42,7 @@ fsm = new SnowState("idle", false);
     * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [.get_time([in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timein_microseconds)
     * [.set_time(time, [in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#set_timetime-in_microseconds)
-    * [.on(event, callback, [context])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#set_timeevent-callback-context)
+    * [.on(event, callback, [context])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#onevent-callback-context)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
     * [.add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [.inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
@@ -281,6 +281,50 @@ Executes a callback when a certain event occurs. (Listed below)
 | event | String | Event to check for |
 | callback | Function | Callback function to execute when the event occurs |
 | [context] | Struct | Context of the callback function <br /> **Default:** noone (Uses the function's context) |
+
+**Example:**
+```gml
+fsm.on("state changed", function(_source_state, _dest_state) {
+  show_debug_message("State has changed from " + _dest_state + " to " + _source_state);
+});
+```
+This shows a debug message every time the state changes.
+
+Built-in events:
+<table>
+<thead>
+  <tr>
+    <th rowspan="2">Event</th>
+    <th colspan="3">Callback Arguments</th>
+  </tr>
+  <tr>
+    <th>Argument</th>
+    <th>Type</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td rowspan="3">state changed</td>
+    <td>dest_state</td>
+    <td>String</td>
+    <td>State it has switched to</td>
+  </tr>
+  <tr>
+    <td>source_state</td>
+    <td>String</td>
+    <td>State it has switched from</td>
+  </tr>
+  <tr>
+    <td>transition</td>
+    <td>String</td>
+    <td>The transition which was triggered for the state change (`undefined` if not applicable)</td>
+  </tr>
+</tbody>
+</table>
+
+&nbsp;
+
 
 ## Inheritance
 ### .add_child(parent_state_name, state_name, [state_struct])
