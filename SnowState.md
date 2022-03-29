@@ -316,9 +316,9 @@ Built-in events:
     <td>State it has switched from</td>
   </tr>
   <tr>
-    <td>transition</td>
+    <td>transition_name</td>
     <td>String</td>
-    <td>The transition which was triggered for the state change (`undefined` if not applicable)</td>
+    <td>The transition which was triggered for the state change (<code>undefined</code> if not applicable)</td>
   </tr>
 </tbody>
 </table>
