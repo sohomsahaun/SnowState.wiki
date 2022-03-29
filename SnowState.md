@@ -34,7 +34,7 @@ fsm = new SnowState("idle", false);
 ## Methods
 1. [Basics](https://github.com/sohomsahaun/SnowState/wiki/SnowState#basics)
     * [.add(state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#addstate_name-state_struct)
-    * [.change(state_name, [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func)
+    * [.change(state_name, [leave_func], [enter_func], [data])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func-data)
     * [.state_is(state_name, [state_to_check])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_isstate_name-state_to_check)
     * [.state_exists(state_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#state_existsstate_name)
     * [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states)
@@ -42,6 +42,7 @@ fsm = new SnowState("idle", false);
     * [.get_previous_state()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_previous_state)
     * [.get_time([in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_timein_microseconds)
     * [.set_time(time, [in_microseconds])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#set_timetime-in_microseconds)
+    * [.on(event, callback, [context])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#set_timeevent-callback-context)
 2. [Inheritance](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inheritance)
     * [.add_child(parent_state_name, state_name, [state_struct])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_childparent_state_name-state_name-state_struct)
     * [.inherit()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#inherit)
@@ -56,7 +57,7 @@ fsm = new SnowState("idle", false);
     * [.add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_wildcard_transitiontransition_name-dest_state-condition-leave_func-enter_func)
     * [.add_reflexive_transition(transition_name, source_state, [condition], [leave_func], [enter_func])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#add_reflexive_transitiontransition_name-source_state-condition-leave_func-enter_func)
     * [.transition_exists(transition_name, source_state)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#transition_existstransition_name-source_state)
-    * [.trigger(transition_name)](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name)
+    * [.trigger(transition_name, [data])](https://github.com/sohomsahaun/SnowState/wiki/SnowState#triggertransition_name-data)
 5. [History](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history)
     * [.history_enable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_enable)
     * [.history_disable()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#history_disable)
@@ -100,7 +101,7 @@ fsm.add("idle", {
 This adds a new state called "idle" in the state machine.
 
 &nbsp;
-### .change(state_name, [leave_func], [enter_func])
+### .change(state_name, [leave_func], [enter_func], [data])
 Changes the state, performing the `leave` event for the current state and `enter` event for the next state by default. You can override the declared functions. For more information, you can read an in-depth discussion about [Organizing States](https://github.com/sohomsahaun/SnowState/wiki/Organizing-States).
 
 **Returns:** SnowState
@@ -110,6 +111,7 @@ Changes the state, performing the `leave` event for the current state and `enter
 | state_name | String | State to switch to |
 | [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 | [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
+| [data] | Struct | Data that can be passed as an argument in the custom leave and enter event functions <br /> **Default:** undefined |
 
 &nbsp;
 
@@ -267,6 +269,18 @@ This resets the current state duration.
 
 &nbsp;
 
+
+### .on(event, callback, [context])
+
+Executes a callback when a certain event occurs. (Listed below)
+
+**Returns:** SnowState
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| event | String | Event to check for |
+| callback | Function | Callback function to execute when the event occurs |
+| [context] | Struct | Context of the callback function <br /> **Default:** noone (Uses the function's context) |
 
 ## Inheritance
 ### .add_child(parent_state_name, state_name, [state_struct])
@@ -558,7 +572,7 @@ This checks if the system can perform a "reset" transition from the "idle" state
 
 &nbsp;
 
-### .trigger(transition_name)
+### .trigger(transition_name, [data])
 
 Triggers a transition. Returns if the transition has been successfully triggered or not.
 
@@ -567,6 +581,7 @@ Triggers a transition. Returns if the transition has been successfully triggered
 | Argument | Type | Description |
 | --- | --- | --- |
 | transition | String/Array | Name of the transition or an array containing names of multiple transitions |
+| [data] | Struct | Data that can be passed as an argument in the function arguments of methods for adding transition <br /> **Default:** undefined |
 
 **Example:**
 
