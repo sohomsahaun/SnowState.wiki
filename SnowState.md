@@ -679,7 +679,7 @@ Checks if history is being tracked or not.
 
 ```gml
 if (fsm.history_is_enabled()) {
-  var _history = fsm.get_history();
+  var _history = fsm.history_get();
   show_debug_message(_history);
 }
 ```
@@ -731,7 +731,7 @@ Returns an array filled with the state history.
 
 ```gml
 if (fsm.history_is_enabled()) {
-  var _history = fsm.get_history();
+  var _history = fsm.history_get();
   show_debug_message(_history);
 }
 ```
