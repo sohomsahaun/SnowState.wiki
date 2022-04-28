@@ -504,29 +504,6 @@ This adds a transition named "t_attack". Once triggered, if the system is in the
 
 &nbsp;
 
-The condition function provides some optional arguments:
-| Argument | Type | Description |
-| --- | --- | --- |
-| transition_name | String | Name of the transition triggered |
-| source_state | String | State the trigger is switching from |
-| dest_state | String | State the trigger is switching to |
-
-**Example:**
-
-```gml
-fsm.add_transition("t_attack", ["idle", "run"], "attack",
-  function(_transition, _source, _dest) {
-    if (fsm.state_is("idle", _source)) {
-      // Switching from "idle"
-    } else {
-      // Switching from "run"
-    }
-  }
-);
-```
-
-&nbsp;
-
 ### .add_wildcard_transition(transition_name, dest_state, [condition], [leave_func], [enter_func])
 
 Adds a wildcard transition, which can be triggered to change the state under a given condition. Similar to [.change()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#changestate_name-leave_func-enter_func), it performs the leave and enter events, which can be overridden.
