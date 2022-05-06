@@ -578,11 +578,11 @@ Checks if a transition exists from a state.
 **Example:**
 
 ```gml
-if (fsm.transition_exists("reset", "idle")) {
-  fsm.trigger("reset");
+if (fsm.transition_exists("t_reset", "idle")) {
+  fsm.trigger("t_reset");
 }
 ```
-This checks if the system can perform a "reset" transition from the "idle" state. If so, it triggers the "reset" transition.
+This checks if the system can perform a "t_reset" transition from the "idle" state. If so, it triggers the "t_reset" transition.
 
 `SNOWSTATE_TRIGGER` members:
 | Name | Description | Boolean Context |
@@ -607,11 +607,11 @@ Triggers a transition. Returns if the transition has been successfully triggered
 **Example:**
 
 ```gml
-if (fsm.transition_exists("reset", "idle")) {
-  fsm.trigger("reset");
+if (fsm.transition_exists("t_reset", "idle")) {
+  fsm.trigger("t_reset");
 }
 ```
-This checks if the system can perform a "reset" transition from the "idle" state. If so, it triggers the "reset" transition.
+This checks if the system can perform a "t_reset" transition from the "idle" state. If so, it triggers the "t_reset" transition.
 
 &nbsp;
 
