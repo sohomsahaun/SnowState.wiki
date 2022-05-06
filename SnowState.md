@@ -284,8 +284,8 @@ Executes a callback when a certain event occurs. (Listed below)
 
 **Example:**
 ```gml
-fsm.on("state changed", function(_source_state, _dest_state) {
-  show_debug_message("State has changed from " + _dest_state + " to " + _source_state);
+fsm.on("state changed", function(_dest_state, _source_state) {
+  show_debug_message("State has changed from " + _source_state + " to " + _dest_state);
 });
 ```
 This shows a debug message every time the state changes.
