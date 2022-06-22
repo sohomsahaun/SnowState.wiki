@@ -1,4 +1,4 @@
-SnowState can be configured to a certain extent in he script `__snowstate_config`.
+SnowState can be configured to a certain extent in the script `__snowstate_config`.
 
 | Macro | Description | Default Value |
 | ----- | ----------- | ------------- |
