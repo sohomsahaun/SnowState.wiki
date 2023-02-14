@@ -489,7 +489,7 @@ Adds a transition, which can be triggered to change the state under a given cond
 | Argument | Type | Description |
 | --- | --- | --- |
 | transition_name | String | Name of the transition |
-| source_state | String | State to switch from |
+| source_state | String | Array<String> | State(s) to switch from |
 | dest_state | String | State to switch to |
 | [condition] | Function | Condition for the transition <br /> **Default:** `function() { return true; }` |
 | [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
@@ -550,7 +550,7 @@ Also See: [.add_transition()](https://github.com/sohomsahaun/SnowState/wiki/Snow
 | Argument | Type | Description |
 | --- | --- | --- |
 | transition_name | String | Name of the transition |
-| source_state | String | State to switch from |
+| source_state | String | Array<String> | State(s) to switch from |
 | [condition] | Function | Condition for the transition <br /> **Default:** `function() { return true; }` |
 | [leave_func] | Function | Custom leave event for the current state <br /> For the default event, set it to `undefined` <br /> **Default:** Leave event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
 | [enter_func] | Function | Custom enter event for the next state <br /> For the default event, set it to `undefined` <br /> **Default:** Enter event for the state (if any) defined in the [State Struct](https://github.com/sohomsahaun/SnowState/wiki/State-Struct) |
